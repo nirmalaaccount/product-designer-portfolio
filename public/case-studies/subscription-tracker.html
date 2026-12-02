@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Subscription Tracker — Product Design Case Study</title><meta content="A self-initiated fintech product design case study exploring free trials and recurring UPI payments." name="description"/><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--blue:#3659D9;--deep:#2846B8;--navy:#0C142C;--ice:#EEF2FF;--ink:#161B26;--slate:#667085;--line:#E4E7EC;--cloud:#F7F8FA}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:white;line-height:1.68}a{color:var(--deep)}img{display:block;max-width:100%}button,a.button{font:inherit;cursor:pointer}.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;justify-content:space-between;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);padding:14px 5vw;border-bottom:1px solid var(--line)}.topbar strong{font-size:15px}.topbar details{position:relative}.topbar summary{cursor:pointer;font-size:14px}.contents{position:absolute;right:0;top:38px;width:min(390px,85vw);max-height:75vh;overflow:auto;background:white;box-shadow:0 15px 45px #0c142c26;border:1px solid var(--line);padding:16px}.contents a{display:block;padding:6px 10px;text-decoration:none;font-size:13px}.contents a:hover{background:var(--ice)}.progress{height:3px;position:absolute;bottom:0;left:0;background:var(--blue);width:0}.hero{background:radial-gradient(ellipse at 75% 26%,#304fb9 0%,#172650 42%,#0c142c 75%);color:white;overflow:hidden;padding:100px 0 82px}.hero-inner{width:min(1280px,90vw);margin:auto;display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:45px}.eyebrow{display:block;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);margin-bottom:17px}.hero .eyebrow{color:#a9bfff}.hero h1{font-size:clamp(46px,5.4vw,82px);line-height:.99;letter-spacing:-.065em;margin:0 0 26px;font-weight:700}.hero em{font-style:normal;color:#a9bfff}.hero p{color:#dbe5ff;max-width:440px;font-size:18px}.hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}.hero-meta span{border:1px solid #ffffff40;border-radius:99px;padding:5px 12px;font-size:12px}.button,button{display:inline-block;background:var(--blue);color:white;border:0;text-decoration:none;padding:12px 19px;border-radius:8px;font-weight:600;font-size:14px}.button.secondary{background:white;color:var(--deep);border:1px solid var(--line);margin-left:8px}.inner{width:min(1140px,89vw);margin:auto}.chapter{padding:100px 0;border-top:1px solid #e8ebf1}.section-head{margin-bottom:35px}.section-head h2{font-size:clamp(34px,4.2vw,58px);line-height:1.06;letter-spacing:-.055em;margin:0;font-weight:700;max-width:1000px}.prose{max-width:850px;font-size:16px;line-height:1.75}.prose h3,.feature-copy h3{font-size:clamp(23px,3vw,34px);letter-spacing:-.035em;line-height:1.2;margin:34px 0 13px}.prose h4{font-size:21px}.prose p{margin:0 0 14px}.prose ul,.prose ol{padding-left:23px}.prose li{margin:7px 0}.prose hr,.feature-copy hr{border:0;border-top:1px solid var(--line);margin:30px 0}table{border-collapse:collapse;width:100%;font-size:14px;margin:24px 0;display:block;overflow-x:auto}th,td{text-align:left;vertical-align:top;padding:13px 15px;border-bottom:1px solid var(--line)}th{background:var(--ice);font-weight:650}td{min-width:120px}.project-meta{padding:48px 0;background:var(--cloud)}.project-meta p{max-width:900px;margin:0 auto 8px;width:89vw;font-size:15px}.project-meta p:first-child{font-size:18px}.device-group{display:flex;align-items:flex-start;justify-content:center;gap:20px;flex-wrap:wrap}.device{margin:0;flex:0 1 225px;min-width:0}.device-frame{border:5px solid #202a41;border-radius:26px;padding:2px;background:#202a41;box-shadow:0 22px 45px #0c142c28;overflow:hidden}.device-frame img{width:100%;height:auto;border-radius:19px;cursor:zoom-in}.device figcaption,figure figcaption{font-size:11px;margin-top:12px;line-height:1.4;color:var(--slate);text-align:center}.hero-devices{position:relative;flex-wrap:nowrap;gap:9px;align-items:center;transform:rotate(-3deg)}.hero-devices .device{flex:1 1 0;max-width:230px}.hero-devices .device:nth-child(1){transform:translateY(27px)}.hero-devices .device:nth-child(2){transform:translateY(-15px)}.hero-devices .device-frame{border-color:#72819b;box-shadow:0 35px 60px #0007}.hero-devices figcaption{color:#c8d5ff}.story,.research,.strategy,.wireframes,.system,.metrics{background:var(--cloud)}.storyline,.profile-band,.stats-grid,.gap-grid,.market-grid,.metric-grid,.outcome-numbers{display:grid;gap:16px;margin:25px 0 42px}.storyline{grid-template-columns:repeat(3,1fr)}.storyline>div{background:var(--ice);padding:30px;border-radius:10px;min-height:160px}.storyline strong{display:block;font-size:27px;letter-spacing:-.04em}.mini-label,.brand-list{font-size:12px;color:var(--slate)}.journey{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 34px}.journey>div{background:var(--ice);border:1px solid #dce4fc;padding:14px 17px;flex:1 1 115px;position:relative;border-radius:7px;min-height:82px}.journey span{display:block;font-size:11px;color:var(--blue);font-weight:700}.journey strong{font-size:13px;line-height:1.4;display:block}.profile-band{grid-template-columns:repeat(4,1fr)}.profile-band>div{background:white;border:1px solid var(--line);padding:22px;display:grid;gap:8px}.profile-id{font-size:34px;color:var(--blue);font-weight:700;letter-spacing:-.06em}.profile-band small{color:var(--slate)}.stats-grid{grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);gap:0}.stat{padding:28px 24px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}.stat p{margin:0 0 10px}.stat p:first-child{color:var(--blue);font-size:clamp(23px,3vw,39px);line-height:1.15;letter-spacing:-.05em}.gap-grid{grid-template-columns:repeat(2,1fr)}.gap-grid article{background:var(--ice);padding:30px;border-radius:12px}.gap-grid article:nth-child(4){background:var(--navy);color:white}.gap-number{font-size:62px;font-weight:700;line-height:1;color:#3659d9;letter-spacing:-.07em}.gap-grid article:nth-child(4) .gap-number{color:#a9bfff}.gap-grid h3,.market-grid h3{font-size:25px;line-height:1.2;letter-spacing:-.035em}.blue-section{background:var(--navy);color:white}.blue-section .eyebrow{color:#a9bfff}.blue-section .prose{font-size:20px;color:#edf2ff}.blue-section h3{color:#a9bfff}.market-grid{grid-template-columns:repeat(2,1fr)}.market-grid article{border-top:2px solid var(--blue);padding:20px 10px}.market-grid article:last-child{grid-column:1/-1;background:var(--ice);padding:25px}.version-banner{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0 45px}.version-banner>div{padding:35px;background:var(--ice);border-radius:15px}.version-banner>div:last-child{background:var(--navy);color:white}.version-banner b,.version-banner strong{display:block;font-size:78px;line-height:1.15;letter-spacing:-.08em}.version-banner small{font-size:12px;letter-spacing:.1em}.version-banner h3{font-size:26px;margin:0}.decisions{display:grid;grid-template-columns:1fr 1fr;gap:22px}.decisions article{padding:24px;border-top:2px solid var(--blue);background:var(--cloud)}.decisions h3{font-size:22px;line-height:1.3;margin:0 0 14px}.sitemap{padding:30px;background:var(--ice);text-align:center;margin:20px 0 35px}.map-root,.map-v2{display:inline-block;background:var(--blue);color:white;padding:12px 25px;border-radius:6px;font-weight:600}.map-branches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:32px 0;position:relative}.map-branches:before{content:'';position:absolute;top:-17px;left:12%;right:12%;border-top:1px solid #9cb1ec}.map-branches div{background:white;padding:20px 8px;border:1px solid #cbd7f8;border-radius:5px}.map-branches small{display:block;color:var(--slate);font-size:11px}.map-v2{background:var(--navy)}.flow{padding:20px 0;border-bottom:1px solid var(--line)}.flow h3{font-size:24px;letter-spacing:-.03em;margin:0}.wire-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.wire-grid figure{margin:0;background:white;padding:14px;border:1px solid var(--line)}.wire-grid img{max-height:620px;width:100%;object-fit:contain;cursor:zoom-in}.solution{background:#fff}.feature-section{margin:40px 0 0;padding:40px 30px;background:var(--ice);border-radius:16px;overflow:hidden}.feature-section:nth-of-type(even){background:var(--cloud)}.feature-section h3{font-size:clamp(28px,3.6vw,45px);letter-spacing:-.045em;line-height:1.1;margin:0 0 25px}.feature-section .feature-copy h3{font-size:24px;letter-spacing:-.025em}.feature-section .device-group{margin-top:34px}.feature-section:last-child{background:var(--navy);color:white}.feature-section:last-child .eyebrow,.feature-section:last-child figcaption{color:#a9bfff}.feature-section:last-child hr{border-color:#435278}.feature-devices .device{flex:0 1 220px}.system-palette{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:25px 0}.system-palette i{display:block;height:75px;background:var(--swatch);border-radius:6px;border:1px solid var(--line)}.system-palette b,.system-palette small{display:block;font-size:12px}.system-palette small{color:var(--slate)}.system-board{margin:35px auto;max-width:850px;border:1px solid var(--line);background:white;padding:12px}.system-board img{cursor:zoom-in}.prototype-panel{background:var(--navy);color:white;padding:35px;border-radius:14px;margin-top:25px}.prototype-panel .eyebrow{color:#a9bfff}.prototype-panel h3{font-size:32px;margin:0}.prototype-panel iframe{width:100%;height:850px;border:0;background:white;border-radius:9px;margin-top:20px}.metric-grid{grid-template-columns:repeat(4,1fr);gap:10px}.metric-grid div{background:white;padding:25px 14px;border-top:3px solid var(--blue)}.metric-grid b,.outcome-numbers b{display:block;font-size:clamp(35px,4vw,60px);letter-spacing:-.06em;line-height:1.2;color:var(--blue)}.metric-grid span,.outcome-numbers span{font-size:13px}.note{font-size:13px;color:var(--slate);font-style:italic}.outcome-numbers{grid-template-columns:repeat(5,1fr)}.closing{padding:90px 6vw;background:radial-gradient(ellipse at 80% 0%,#2846b8,#0c142c 70%);color:white}.closing h2{font-size:clamp(40px,6vw,80px);letter-spacing:-.06em;line-height:1.06;max-width:1000px}.closing p{color:#dce5ff}.lightbox{position:fixed;inset:0;background:#080e20ed;z-index:100;display:none;align-items:center;justify-content:center;padding:30px;overflow:auto}.lightbox.open{display:flex}.lightbox img{max-width:94vw;max-height:90vh;object-fit:contain}.lightbox button{position:fixed;right:20px;top:20px;background:white;color:#161b26}.footer{padding:20px 6vw;color:var(--slate);font-size:12px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;z-index:100}.reveal{animation:rise .6s ease both}@keyframes rise{from{opacity:.2;transform:translateY(12px)}to{opacity:1;transform:none}}@media(max-width:780px){.hero{padding:60px 0}.hero-inner{grid-template-columns:1fr;gap:45px}.hero-devices{max-width:540px;margin:auto}.chapter{padding:65px 0}.storyline,.profile-band,.stats-grid,.gap-grid,.market-grid,.decisions,.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.storyline>div{padding:16px;min-height:110px}.storyline strong{font-size:21px}.map-branches,.system-palette{grid-template-columns:repeat(2,1fr)}.wire-grid{grid-template-columns:repeat(2,1fr);gap:12px}.feature-section{padding:25px 16px}.feature-devices .device{flex:0 1 calc(50% - 10px)}.device-frame{border-width:3px;border-radius:19px}.device-frame img{border-radius:13px}.outcome-numbers{grid-template-columns:repeat(3,1fr)}.version-banner>div{padding:20px}.version-banner strong{font-size:55px}.version-banner h3{font-size:21px}.prototype-panel{padding:20px}.prototype-panel .secondary{margin:10px 0}.hero-devices figcaption{font-size:9px}}@media(max-width:420px){.storyline,.gap-grid,.market-grid,.decisions{grid-template-columns:1fr}.hero h1{font-size:46px}.hero p{font-size:16px}.profile-band>div{padding:15px}.stats-grid .stat{padding:18px 12px}.feature-devices{gap:10px}.feature-devices .device{flex-basis:calc(50% - 5px)}.topbar{padding:12px 4vw}.topbar strong{font-size:13px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{animation:none}}
+.hero h1{font-size:clamp(36px,4vw,58px);letter-spacing:-.055em}.hero-copy,.inner,.prose,.feature-copy,.market-grid article,.decisions article,.map-branches div,.metric-grid div,.profile-band>div,.stat{min-width:0;overflow-wrap:anywhere}.topbar strong{min-width:0}.topbar summary{white-space:nowrap}.prose a{overflow-wrap:anywhere}.hero .hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}@media(max-width:780px){.hero .hero-inner{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(32px,6.9vw,47px)}.topbar summary{font-size:12px}}@media(max-width:420px){.hero h1{font-size:clamp(30px,8.5vw,35px)}.topbar strong{font-size:12px}.hero-devices{max-width:100%}.sitemap{padding:18px}.map-root,.map-v2{padding:10px 12px}.journey>div{min-width:0}.system-palette>div{min-width:0}}
+/* Editorial V2 */
+body{line-height:1.55}.inner{width:min(1260px,90vw)}.chapter{padding:clamp(65px,8vw,128px) 0}.section-head{margin-bottom:24px}.section-head h2{font-size:clamp(36px,5.1vw,75px);max-width:1050px;font-weight:650;letter-spacing:-.065em}.eyebrow{font-size:11px;letter-spacing:.18em}.lead{font-size:clamp(17px,1.6vw,22px);max-width:800px;line-height:1.5;margin:0 0 38px;color:#53617c}.blue-section .lead{color:#dce5ff}.full-notes{margin-top:32px;border-top:1px solid #aab7d24d;padding-top:15px}.full-notes summary{cursor:pointer;font-size:13px;font-weight:600;color:#3659d9;list-style-position:inside}.blue-section .full-notes summary,.feature-7 .full-notes summary{color:#a9bfff}.full-notes .prose{margin-top:20px;font-size:15px}.meta-row,.bigstats,.research-meta{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}.meta-row>div{flex:1 1 150px}.meta-row small{display:block;color:#667085;font-size:10px;letter-spacing:.1em;margin-bottom:5px}.meta-row b{font-size:15px}.bigstats>div{flex:1 1 130px;border-top:1px solid #b9c5e3;padding:16px 0}.bigstats b,.bigstats span{display:block}.bigstats b{font-size:clamp(52px,8vw,110px);line-height:1;letter-spacing:-.09em;color:#3659d9}.bigstats span{font-size:15px}.editorial-split{display:grid;grid-template-columns:1.1fr 1fr;gap:0;align-items:stretch;margin:32px 0}.photo{margin:0;position:relative;overflow:hidden;min-width:0}.photo img{width:100%;height:100%;min-height:280px;object-fit:cover}.photo figcaption{position:absolute;bottom:8px;left:12px;color:white;background:#0c142caa;padding:5px 8px;font-size:10px;text-align:left}.story-art{background:linear-gradient(135deg,#e7edff,#b9ccff);padding:clamp(22px,4vw,55px);display:flex;flex-direction:column;justify-content:center;gap:18px}.notification{background:#fff;color:#161b26;padding:22px 25px;border-radius:16px;box-shadow:0 15px 35px #173b8020}.notification small,.notification span{display:block;color:#667085;font-size:12px}.notification strong{display:block;font-size:21px;letter-spacing:-.04em}.notification.debit strong{font-size:50px;color:#c43232}.story-art p{font-size:20px;font-weight:600;letter-spacing:-.03em}.brandstrip{font-weight:600;display:flex;gap:15px;flex-wrap:wrap;align-items:center;font-size:14px;line-height:2;padding:14px 0}.brandstrip i{width:4px;height:4px;border-radius:50%;background:#3659d9}.friction{padding:40px;background:#0c142c;color:white}.friction h3{font-size:34px;letter-spacing:-.05em;margin:0 0 20px}.friction p{border-top:1px solid #ffffff33;padding-top:10px}.research-photo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.research-photo .photo img{aspect-ratio:1.6;min-height:0}.research-meta{padding:22px 0;border-bottom:1px solid #cbd5ed;color:#2846b8}.profile-band>div{border:0;border-top:2px solid #3659d9;background:transparent;padding:20px 0}.profile-band p{font-size:14px;line-height:1.5;margin:0}.insights{background:#0c142c;color:white}.insights .eyebrow,.insights .stat p:first-child,.insights .full-notes summary{color:#a9bfff}.insights .lead,.insights .note{color:#dce5ff}.insights .stat{border-color:#ffffff29;padding:28px}.insights .stats-grid{border-color:#ffffff29}.insights .stat p:first-child{font-size:clamp(50px,7vw,95px);line-height:1;letter-spacing:-.09em;font-weight:650}.dots{display:flex;gap:6px;margin-top:15px}.dots i{height:7px;width:24px;background:#ffffff30}.dots .filled{background:#a9bfff}.workaround{margin-top:40px;border-top:1px solid #ffffff30;padding-top:25px}.workaround h3{font-size:30px;letter-spacing:-.04em;margin:0}.gap-grid{gap:20px}.gap-grid article{border-radius:0;padding:35px}.gap-art{height:180px;display:grid;place-items:center;margin:0 0 20px;background:radial-gradient(ellipse,#d0dcff,transparent 72%)}.cal,.money-visual{background:white;color:#161b26;padding:18px 30px;border-radius:14px;box-shadow:0 15px 30px #2846b825;text-align:center}.cal small,.cal span,.money-visual small,.money-visual span{display:block;font-size:11px}.cal b,.money-visual b{font-size:56px;line-height:1.1;color:#3659d9}.status-visual{display:flex;align-items:center;gap:12px;color:white}.status-visual span{background:#253a6d;padding:18px 12px;border-radius:8px}.status-visual b{font-size:34px}.hmw{background:#3659d9;padding:clamp(24px,5vw,70px);margin-top:38px}.hmw h3{font-size:clamp(26px,4vw,55px);letter-spacing:-.05em;line-height:1.15;margin:0}.market-mark{font-size:34px;letter-spacing:-.05em;font-weight:700;color:#3659d9}.market-grid article{padding:25px}.market-grid h3{margin:12px 0}.market-grid p{font-size:15px}.version-banner>div{border-radius:0;padding:45px}.priority-rail{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.priority-rail>div{border-top:2px solid #3659d9;padding:15px 0}.priority-rail small{color:#3659d9;font-weight:700}.priority-rail h3{font-size:19px;line-height:1.35}.decisions{grid-template-columns:repeat(3,1fr)}.decisions article{padding:20px;background:#f7f8fa}.decisions .device{max-width:140px;margin:0 auto 20px}.decisions h3{font-size:20px}.decisions p{font-size:14px}.journey>div{border-radius:0;padding:18px 13px;min-height:100px}.journey>div small{display:block;font-size:11px;color:#667085;margin-top:8px}.sitemap{padding:40px}.flow{padding:28px 0}.wire-grid{gap:30px}.feature-section{border-radius:0;padding:clamp(25px,5vw,65px);margin-top:28px;background:linear-gradient(135deg,#f7f9ff,#dce6ff)}.feature-section:nth-of-type(even){background:#f7f8fa}.feature-section h3{font-size:clamp(28px,4vw,54px);line-height:1.05}.feature-summary{max-width:720px;font-size:17px}.feature-summary p{margin:0 0 15px}.feature-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:32px;align-items:center}.feature-split>.eyebrow,.feature-split>h3,.feature-split>.full-notes{grid-column:1/-1}.feature-split .device-group{margin:0;flex-wrap:nowrap;gap:12px}.feature-split .device{flex:1 1 0}.feature-section.feature-7{background:radial-gradient(ellipse at 70% 30%,#2846b8,#0c142c 70%)}.feature-7 .device-frame{border-color:#72819b}.feature-7 .device-group{row-gap:30px}.type-spec{display:flex;align-items:center;gap:35px;background:white;padding:30px;margin:25px 0}.type-spec>b{font-size:clamp(80px,15vw,180px);letter-spacing:-.1em;line-height:1}.type-spec h3{font-size:32px;margin:0}.type-spec strong{font-size:34px;color:#3659d9}.system-board{max-width:900px}.screen-gallery{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;background:#eef2ff;padding:20px;margin:35px 0;max-height:670px;overflow:auto}.screen-gallery .device{width:100%}.screen-gallery .device-frame{border-width:2px;border-radius:11px}.screen-gallery .device-frame img{border-radius:7px}.screen-gallery figcaption{font-size:9px}.review-grid,.future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.review-grid article,.future-grid article{border-top:2px solid #3659d9;padding:22px 0}.review-grid span,.future-grid span{font-size:30px;color:#3659d9;letter-spacing:-.06em;font-weight:600}.review-grid h3,.future-grid h3{font-size:22px;margin:5px 0;letter-spacing:-.035em}.review-grid p{color:#53617c}.metrics{background:#3659d9;color:white}.metrics .eyebrow,.metrics .lead,.metrics .note,.metrics .full-notes summary{color:#e3eaff}.metric-grid div{background:transparent;border-top:1px solid #ffffff80}.metric-grid b{color:white;font-size:clamp(44px,7vw,90px)}.metric-grid span{color:#e3eaff}.outcome-visual{display:flex;gap:20px;justify-content:center;background:radial-gradient(ellipse,#5575e0,#0c142c 80%);padding:50px 15px}.outcome-visual figcaption{color:white}.learning-list>div{display:flex;align-items:center;gap:24px;border-top:1px solid #cbd5ed;padding:22px 0}.learning-list b{color:#3659d9;font-size:38px;letter-spacing:-.08em}.learning-list h3{font-size:clamp(22px,3vw,36px);letter-spacing:-.04em;margin:0}.closing .secondary{margin-left:0}.hero{padding:100px 0}.hero h1{font-size:clamp(44px,5vw,76px);line-height:1.02}.hero .hero-inner{gap:25px}.hero-devices{perspective:900px}.hero-devices .device:nth-child(1){transform:rotate(-7deg) translateY(20px)}.hero-devices .device:nth-child(2){transform:translateY(-22px)}.hero-devices .device:nth-child(3){transform:rotate(7deg) translateY(12px)}
+@media(max-width:780px){.editorial-split,.feature-split{grid-template-columns:1fr}.research-photo{grid-template-columns:1fr 1fr}.feature-split .device-group{margin-top:20px}.decisions,.review-grid,.future-grid,.priority-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.screen-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}.photo img{min-height:220px}.gap-grid article{padding:22px}.insights .stat{padding:17px}.hero{padding:70px 0}.hero h1{font-size:clamp(40px,7vw,60px)}.version-banner>div{padding:22px}.outcome-visual{gap:10px}.feature-7 .device-group{row-gap:15px}}@media(max-width:440px){.research-photo{grid-template-columns:1fr}.review-grid,.future-grid,.priority-rail,.decisions{grid-template-columns:1fr}.screen-gallery{grid-template-columns:repeat(3,minmax(0,1fr));padding:10px}.type-spec{gap:14px;padding:18px}.type-spec>b{font-size:70px}.bigstats>div{flex-basis:40%}.photo figcaption{font-size:9px}.hero h1{font-size:clamp(34px,9vw,45px)}.feature-split .device-group{gap:8px}.story-art{padding:22px}.friction{padding:25px}.outcome-visual .device{flex:1 1 0}.profile-band{grid-template-columns:1fr 1fr}} 
+.photo figcaption{position:static!important;display:block;background:transparent!important;color:var(--slate)!important;padding:0;margin:9px 0 0;text-align:left;font-size:12px;}
+</style><style>
+.feature-section.feature-7,.feature-section.feature-7 h3,.feature-section.feature-7 p,.feature-section.feature-7 li,.feature-section.feature-7 strong,.feature-section.feature-7 .prose,.feature-section.feature-7 .feature-copy{color:#f3f6ff!important}.feature-section.feature-7 .eyebrow,.feature-section.feature-7 summary,.feature-section.feature-7 figcaption{color:#c5d3ff!important}.feature-section.feature-7 .full-notes{border-color:#7186bd}.feature-section.feature-7 hr{border-color:#7186bd}.version-intro{margin:45px 0 12px;padding:30px 0 8px;border-top:1px solid #dce3f2}.version-intro h3{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;line-height:1.12;margin:0 0 12px}.version-intro p{max-width:740px;color:#667085;margin:0}.map-trunk{height:30px;width:1px;background:#9cb1ec;margin:auto}.map-branches{margin:0 0 28px;align-items:stretch}.map-branches:before{top:0;left:12.5%;right:12.5%}.map-branches .map-column{position:relative;margin-top:20px;padding:15px 8px;background:white}.map-column:before{content:'';position:absolute;height:20px;width:1px;background:#9cb1ec;left:50%;top:-21px}.map-column ul{padding:0;list-style:none;margin:12px 0 0}.map-column li{font-size:12px;padding:8px 4px;border-top:1px solid #e4e7ec}.map-extension{border-top:1px dashed #9cb1ec;padding-top:20px}.map-extension>span{display:block;color:#2846b8;font-size:12px;font-weight:600;margin-bottom:10px}.map-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}.map-actions span{padding:8px 12px;background:white;border:1px solid #cbd7f8;font-size:12px}.screen-gallery{max-height:none;overflow:visible}.closing{padding-bottom:80px}.closing p{margin-bottom:0}@media(max-width:650px){.map-branches{grid-template-columns:repeat(2,minmax(0,1fr))}.map-branches:before,.map-column:before,.map-trunk{display:none}.sitemap{padding:20px}.map-branches .map-column{margin-top:8px}.map-actions{flex-direction:column}.version-intro{margin-top:26px}}
+</style></head><body><a class="skip" href="#s01">Skip to case study</a><nav class="topbar"><strong>Subscription Tracker / Case study</strong><details><summary>Contents · 23 sections</summary><div class="contents"><a href="#s01">01 Project Overview</a><a href="#s02">02 How I Discovered the Problem</a><a href="#s03">03 My Role &amp; Design Process</a><a href="#s04">04 Understanding the Existing Experience</a><a href="#s05">05 User Research</a><a href="#s06">06 Research Synthesis</a><a href="#s07">07 Four Key Problem Gaps</a><a href="#s08">08 Problem Statement</a><a href="#s09">09 Existing Solutions &amp; Opportunity</a><a href="#s10">10 Product Strategy &amp; Feature Prioritisation</a><a href="#s11">11 Technical Considerations &amp; Key Design Decisions</a><a href="#s12">12 Information Architecture</a><a href="#s13">13 User Flows</a><a href="#s14">14 Wireframes &amp; Design Exploration</a><a href="#s15">15 The Final Solution</a><a href="#s16">16 Designing Beyond the Happy Path</a><a href="#s17">17 Visual Design &amp; Design System</a><a href="#s18">18 The Complete Design Experience</a><a href="#s19">19 Usability Testing &amp; Design Refinement</a><a href="#s20">20 Measuring Success</a><a href="#s21">21 Outcome</a><a href="#s22">22 Key Learnings</a><a href="#s23">23 Future Opportunities</a></div></details><div class="progress"></div></nav><header class="hero"><div class="hero-inner"><div class="hero-copy"><span class="eyebrow">SELF-INITIATED FINTECH CONCEPT / 2026</span><h1>Know what’s due.<br/><em>Before it’s deducted.</em></h1><p>Subscription Tracker — making subscriptions easier to track, understand and manage.</p><div class="hero-meta"><span>Product design</span><span>UPI ecosystem</span><span>37 screens</span></div><a class="button" href="#s01">Explore the case study ↓</a></div><div class="device-group hero-devices"><figure class="device"><div class="device-frame"><img alt="Original prototype screen 01: Home: default" height="844" loading="lazy" src="assets/s01.webp" width="390"/></div><figcaption>01 / Home: default</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 05: Payment details: trial available" height="844" loading="lazy" src="assets/s05.webp" width="390"/></div><figcaption>05 / Payment details: trial available</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 28: AutoPay details" height="844" loading="lazy" src="assets/s28.webp" width="390"/></div><figcaption>28 / AutoPay details</figcaption></figure></div></div></header><div class="project-meta"><div class="inner meta-row"><div><small>ROLE</small><b>Product designer</b></div><div><small>PROJECT</small><b>Self-initiated concept</b></div><div><small>DOMAIN</small><b>Fintech · UPI</b></div><div><small>DELIVERABLES</small><b>Research to interactive prototype</b></div></div></div><main><section class="chapter intro" id="s01"><div class="inner"><header class="section-head"><span class="eyebrow">01 / Project Overview</span><h2>What if managing a subscription was as easy as starting one?</h2></header><p class="lead">A proactive subscription and free-trial management concept for existing UPI payment applications, bringing upcoming payments, deadlines and cancellation guidance together.</p><div class="bigstats"><div><b>4</b><span>User interviews</span></div><div><b>4</b><span>Problem gaps</span></div><div><b>7</b><span>User flows</span></div><div><b>37</b><span>Designed screens</span></div></div><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><h3>What if managing a subscription was as easy as starting one?</h3>
+<p>Digital subscriptions have become part of our everyday lives. From entertainment and productivity tools to online learning platforms, users regularly sign up for services offering free trials and automatic renewals.</p>
+<p>UPI AutoPay makes recurring payments convenient, but keeping track of these subscriptions requires considerable effort. Trial expiry dates, upcoming charges and cancellation options are often scattered across different platforms.</p>
+<p>Subscription Tracker explores how an existing UPI payment application could help users manage these commitments more proactively.</p>
+<p>The experience brings together free-trial tracking, upcoming payment visibility, personalised reminders and subscription-management guidance, helping users make informed decisions before money is deducted.</p>
+</div></details></div></section><section class="chapter story" id="s02"><div class="inner"><header class="section-head"><span class="eyebrow">02 / How I Discovered the Problem</span><h2>Easy to subscribe. Hard to keep track.</h2></header><p class="lead">I often activated free trials through Google Pay AutoPay, set calendar reminders and still missed cancellation deadlines when notifications got buried.</p><div class="editorial-split"><figure class="photo"><img alt="Woman looking at her phone at home" loading="lazy" src="assets/life-home.webp"/><figcaption>Illustrative lifestyle imagery.</figcaption></figure><div class="story-art"><span class="eyebrow">ILLUSTRATIVE PAYMENT SCENARIO</span><div class="notification"><small>Calendar reminder</small><strong>Free trial ends tomorrow</strong><span>Dismissed while busy</span></div><div class="notification debit"><small>Recurring payment</small><strong>₹119</strong><span>Unexpected deduction · illustrative</span></div><p>Why should users depend on memory to manage something that happens automatically?</p></div></div><div class="brandstrip">YouTube <i></i> ChatGPT <i></i> Claude <i></i> Coursera <i></i> Scribd <i></i> Udemy <i></i> Apple Music</div><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><h3>It started with a problem I experienced myself.</h3>
+<p>I frequently subscribe to digital services such as YouTube, ChatGPT, Claude, Coursera, Scribd, Udemy and Apple Music, particularly when they offer free trials.</p>
+<p>Whenever I activate a free trial through Google Pay AutoPay, I usually set a reminder in my calendar to cancel it before the trial ends.</p>
+<p>However, this approach does not always work.</p>
+<p>Sometimes, I dismiss notifications while working or clear them along with other notifications without noticing the reminder. By the time I remember the subscription, the payment has already been deducted.</p>
+<p>To avoid this, I started checking Google Pay frequently to monitor my subscriptions.</p>
+<p>While using its AutoPay section, I noticed several difficulties:</p>
+<ul>
+<li>I could see when an AutoPay arrangement started but not the actual free-trial expiry date.</li>
+<li>Identifying certain merchants required additional interactions.</li>
+<li>My calendar reminders were disconnected from the actual payment information.</li>
+<li>Managing some subscriptions required visiting the merchant's billing platform separately.</li>
+</ul>
+<p>For services such as ChatGPT and Claude, I also encountered situations where managing the subscription meant navigating outside the payment application.</p>
+<p>What frustrated me was not the automatic payment itself. It was the effort required to understand when a payment would happen and how to prevent an unwanted renewal.</p>
+<p>This made me question:</p>
+<p><strong>Why should users depend on their memory and multiple applications to manage something that happens automatically?</strong></p>
+<p>Rather than immediately designing a solution based on my own experience, I wanted to understand whether other users faced similar challenges.</p>
+</div></details></div></section><section class="chapter role" id="s03"><div class="inner"><header class="section-head"><span class="eyebrow">03 / My Role &amp; Design Process</span><h2>From discovery to a complete experience.</h2></header><p class="lead">As the sole product designer, I worked from research and problem framing through product strategy, experience design, real-user usability testing and evidence-based refinement.</p><div class="journey"><div><span>01</span><strong>Discover</strong><small>Interviews &amp; existing experience</small></div><div><span>02</span><strong>Define</strong><small>Synthesis &amp; problem gaps</small></div><div><span>03</span><strong>Strategise</strong><small>Prioritisation &amp; trade-offs</small></div><div><span>04</span><strong>Design</strong><small>IA, flows, wireframes &amp; UI</small></div><div><span>05</span><strong>Evaluate</strong><small>Usability testing &amp; expert review</small></div><div><span>06</span><strong>Refine</strong><small>Evidence-based UI refinements</small></div></div><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><p>As the sole product designer, I worked across the complete design journey, from identifying the problem to developing the interactive prototype.</p>
+<p>My responsibilities included:</p>
+<ul>
+<li>Identifying and framing the problem.</li>
+<li>Conducting user interviews.</li>
+<li>Analysing behavioural patterns and research findings.</li>
+<li>Exploring existing payment and subscription-management experiences.</li>
+<li>Defining product requirements and prioritising features.</li>
+<li>Understanding technical constraints and product dependencies.</li>
+<li>Creating information architecture and user flows.</li>
+<li>Designing wireframes and final interfaces.</li>
+<li>Developing the interactive prototype, conducting usability testing with real users and refining the UI based on the evidence.</li>
+</ul>
+<h3>My design approach</h3>
+<p><strong>Discover → Define → Strategise → Design → Evaluate → Refine</strong></p>
+<p>I approached the project by understanding the problem first, identifying the most valuable opportunities and making informed decisions about what the product should and should not do.</p>
+</div></details></div></section><section class="chapter journey-section" id="s04"><div class="inner"><header class="section-head"><span class="eyebrow">04 / Understanding the Existing Experience</span><h2>One subscription. Multiple applications.</h2></header><p class="lead">Trial dates, payment authorisations, notifications and cancellation options live across different platforms.</p><div class="journey"><div><span>01</span><strong>Discover trial</strong></div><div><span>02</span><strong>Approve AutoPay</strong></div><div><span>03</span><strong>Find expiry</strong></div><div><span>04</span><strong>Set reminder</strong></div><div><span>05</span><strong>Receive reminder</strong></div><div><span>06</span><strong>Find subscription</strong></div><div><span>07</span><strong>Cancel</strong></div><div><span>08</span><strong>Verify outcome</strong></div></div><p class="note">Journey based on my personal experience.</p><div class="editorial-split reverse"><figure class="photo"><img alt="Hand holding a phone next to a bank card and notebook" loading="lazy" src="assets/life-finance.webp"/><figcaption>Illustrative lifestyle imagery.</figcaption></figure><div class="friction"><span class="eyebrow">WHERE IT BREAKS</span><h3>Four points of friction.</h3><p>Trial dates are scattered.</p><p>Merchant and amount details take effort to find.</p><p>Reminders are easy to miss.</p><p>Cancellation outcomes are unclear.</p></div></div><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><p>Before defining the solution, I examined how I currently managed free trials and recurring subscriptions across Google Pay, calendar reminders, merchant websites and app stores.</p>
+<h3>Existing user journey</h3>
+<p><strong>Discover a free trial</strong></p>
+<p>The user finds a service and activates its free trial.</p>
+<p><strong>Approve AutoPay</strong></p>
+<p>The user authorises automatic payments through a payment application.</p>
+<p><strong>Find the expiry date</strong></p>
+<p>The user checks confirmation emails or subscription details to understand when the trial ends.</p>
+<p><strong>Set a reminder</strong></p>
+<p>A separate calendar reminder is created to avoid forgetting the cancellation deadline.</p>
+<p><strong>Receive the reminder</strong></p>
+<p>The notification may be noticed, dismissed or overlooked.</p>
+<p><strong>Find the subscription</strong></p>
+<p>The user returns to the payment application or merchant platform to identify the subscription.</p>
+<p><strong>Cancel the subscription</strong></p>
+<p>The user navigates to the appropriate billing settings.</p>
+<p><strong>Verify the outcome</strong></p>
+<p>The user checks whether the subscription or automatic payment has actually stopped.</p>
+<h3>Where the experience breaks</h3>
+<p>The journey places a significant amount of responsibility on the user.</p>
+<p>They must remember important dates, navigate between different platforms and understand the relationship between merchant subscriptions and payment authorisations.</p>
+<p>This creates an opportunity to connect subscription information, reminders and relevant actions within a more understandable experience.</p>
+</div></details></div></section><section class="chapter research" id="s05"><div class="inner"><header class="section-head"><span class="eyebrow">05 / User Research</span><h2>Different lives. Similar problems.</h2></header><p class="lead">Four qualitative interviews explored subscription habits, renewal awareness, cancellation experiences, reminders and financial trust.</p><div class="research-photo"><figure class="photo"><img alt="Professional at a desk with a phone and laptop" loading="lazy" src="assets/life-office.webp"/></figure><figure class="photo"><img alt="Man reviewing household bills" loading="lazy" src="assets/life-household.webp"/></figure></div><p class="note">Illustrative images, not interview participants.</p><div class="research-meta"><b>11 questions</b><b>21–54 years</b><b>Qualitative interviews</b></div><div class="profile-band"><div><span class="profile-id">P01</span><strong>Working professional</strong><small>27 years</small><p>Avoid paying for unused services.</p></div><div><span class="profile-id">P02</span><strong>Recent graduate</strong><small>21 years</small><p>Know when and how much will be charged.</p></div><div><span class="profile-id">P03</span><strong>Family financial provider</strong><small>54 years</small><p>Understand payment and cancellation status.</p></div><div><span class="profile-id">P04</span><strong>IT professional</strong><small>26 years</small><p>Plan around upcoming expenses.</p></div></div><p class="note">Small convenience sample from my existing network; findings are directional, not representative.</p><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><h3>Understanding whether the problem extends beyond my own experience</h3>
+<p>To validate my initial observations, I conducted four qualitative user interviews with participants between the ages of 21 and 54.</p>
+<p>I selected participants with different financial responsibilities, subscription habits and levels of digital confidence to understand how people manage recurring payments in different circumstances.</p>
+<h3>Research objectives</h3>
+<p>The interviews focused on understanding:</p>
+<ul>
+<li>How users currently manage subscriptions and free trials.</li>
+<li>How they identify upcoming renewal dates and amounts.</li>
+<li>Their experiences with unexpected subscription charges.</li>
+<li>Their existing methods for remembering cancellation deadlines.</li>
+<li>Difficulties they encounter while cancelling subscriptions.</li>
+<li>Expectations around reminders and financial privacy.</li>
+</ul>
+<h3>Research methodology</h3>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Research method</td>
+<td>Qualitative user interviews</td>
+</tr>
+<tr>
+<td>Participants</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Age group</td>
+<td>21–54 years</td>
+</tr>
+<tr>
+<td>Interview guide</td>
+<td>11 questions</td>
+</tr>
+<tr>
+<td>Research focus</td>
+<td>Past behaviour, current workarounds, financial concerns and subscription-management experiences</td>
+</tr>
+</tbody>
+</table>
+<h3>Participant profiles</h3>
+<p><strong>P01 — Working professional, 27</strong></p>
+<p>A salaried professional who manages independent living expenses and multiple digital subscriptions.</p>
+<p>She frequently uses payment applications but occasionally overlooks subscription renewal dates due to her work schedule.</p>
+<p>Her primary concern is paying for services she no longer uses.</p>
+<p><strong>P02 — Recent graduate, 21</strong></p>
+<p>A recent graduate preparing for employment and developing professional skills through online learning platforms.</p>
+<p>She explores free trials but is particularly concerned about unexpected deductions because of her limited budget.</p>
+<p>Her primary need is knowing when and how much money will be deducted.</p>
+<p><strong>P03 — Family financial provider, 54</strong></p>
+<p>A working professional who manages household bills, insurance, loans and family subscriptions.</p>
+<p>He is comfortable with everyday digital payments but finds some subscription-management terminology difficult to understand.</p>
+<p>His primary need is clear payment information and confidence that unwanted payments have stopped.</p>
+<p><strong>P04 — IT professional, 26</strong></p>
+<p>A salaried professional balancing personal expenses, educational commitments and family financial responsibilities.</p>
+<p>She manages multiple recurring payments across different dates throughout the month.</p>
+<p>Her primary need is better visibility of upcoming financial commitments.</p>
+<h3>Research limitation</h3>
+<p>The interviews involved a small convenience sample drawn from my existing network. The findings helped establish design direction but are not intended to represent every UPI user.</p>
+</div></details></div></section><section class="chapter insights" id="s06"><div class="inner"><header class="section-head"><span class="eyebrow">06 / Research Synthesis</span><h2>What four conversations revealed.</h2></header><p class="lead">The interviews revealed a connected problem involving visibility, awareness, control and confidence.</p><div class="stats-grid"><div class="stat"><p>4/4</p><p>Experienced difficulties finding or remembering free-trial expiry dates.</p><div class="dots"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i></div></div><div class="stat"><p>4/4</p><p>Reported difficulties with merchant identification, payment information or upcoming financial commitments.</p><div class="dots"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i></div></div><div class="stat"><p>4/4</p><p>Reported overlooking, dismissing or missing subscription and payment-related reminders.</p><div class="dots"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i></div></div><div class="stat"><p>4/4</p><p>Preferred subscription tracking within a payment application they already trusted.</p><div class="dots"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i></div></div><div class="stat"><p>3/4</p><p>Experienced cancellation-related misunderstandings.</p><div class="dots"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class=""></i></div></div><div class="stat"><p>2/4</p><p>Reported being charged after believing they had already cancelled a subscription.</p><div class="dots"><i class="filled"></i><i class="filled"></i><i class=""></i><i class=""></i></div></div></div><div class="workaround"><span class="eyebrow">EXISTING WORKAROUNDS</span><h3>People build their own tracking system.</h3><div class="brandstrip">Confirmation emails · Calendar reminders · Screenshots · Bank notifications · Transaction history · Memory</div></div><p class="note">Interview counts describe the four-person sample.</p><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><h3>Different financial circumstances. Similar subscription-management difficulties.</h3>
+<p>After completing the interviews, I grouped participant responses into common behaviours, frustrations, workarounds and expectations.</p>
+<p>Several patterns emerged across the four interviews.</p>
+<h3>What users currently do</h3>
+<p>Participants relied on a combination of:</p>
+<ul>
+<li>Confirmation emails.</li>
+<li>Calendar reminders.</li>
+<li>Screenshots of subscription details.</li>
+<li>Bank notifications.</li>
+<li>Transaction histories.</li>
+<li>Memory.</li>
+<li>Assistance from friends or family.</li>
+</ul>
+<p>These methods helped users manage individual situations, but they did not provide a consistent way to understand and monitor their subscriptions.</p>
+<h3>Additional insights</h3>
+<p>The interviews also revealed needs that were not part of my initial problem definition.</p>
+<p><strong>Reminders should not interrupt everyday payments</strong></p>
+<p>Participants wanted helpful reminders but did not want repetitive pop-ups when opening a payment application to complete a regular transaction.</p>
+<p><strong>Not every payment requires the same attention</strong></p>
+<p>Higher-value subscriptions created more concern than small, familiar recurring payments.</p>
+<p><strong>Financial trust is essential</strong></p>
+<p>Participants preferred an experience inside a familiar payment application and wanted transparency about permissions and financial information.</p>
+<p><strong>Users need to understand future commitments</strong></p>
+<p>Participants wanted better visibility of upcoming expenses, not just a record of money that had already been spent.</p>
+<p><strong>Cancellation status needs to be understandable</strong></p>
+<p>Users wanted confidence that an action had successfully stopped the intended payment or subscription.</p>
+<p>The research helped me recognise that the problem was not simply about forgotten reminders. It was about visibility, awareness, control and confidence.</p>
+</div></details></div></section><section class="chapter gaps" id="s07"><div class="inner"><header class="section-head"><span class="eyebrow">07 / Four Key Problem Gaps</span><h2>Four gaps. One connected problem.</h2></header><div class="prose"><p>Based on my initial observations and interview findings, I identified four gaps that became the foundation of the product.</p>
+</div><div class="gap-grid"><article><div class="gap-number">01</div><div class="gap-art"><div class="cal"><small>TRIAL EXPIRY</small><b>?</b><span>When does it end?</span></div></div><h3>G1 — Lack of trial expiry visibility</h3><p>Users struggle to identify when their free trials end.</p>
+<p><strong>User impact</strong></p>
+<p>Missed cancellation deadlines and unexpected conversion from free trials to paid subscriptions.</p>
+<p><strong>Design opportunity</strong></p>
+<p>Provide a clearly visible trial expiry date and countdown within the payment experience.</p>
+</article><article><div class="gap-number">02</div><div class="gap-art"><div class="money-visual"><small>UPCOMING</small><b>₹ ?</b><span>Merchant · amount · date</span></div></div><h3>G2 — Limited visibility of merchant and upcoming payment information</h3><p>Merchant names, subscription amounts, billing cycles and upcoming debit dates are not always easily discoverable or understandable.</p>
+<p><strong>User impact</strong></p>
+<p>Difficulty planning expenses, recognising unfamiliar deductions and making informed subscription decisions.</p>
+<p><strong>Design opportunity</strong></p>
+<p>Present merchant information, amounts and upcoming payment dates together in an understandable format.</p>
+</article><article><div class="gap-number">03</div><div class="gap-art"><div class="notification"><small>Reminder</small><strong>Trial ending soon</strong><span>Dismissed</span></div></div><h3>G3 — Passive and ineffective reminders</h3><p>Users depend on calendar notifications, emails and bank alerts that can easily be overlooked, dismissed or forgotten.</p>
+<p><strong>User impact</strong></p>
+<p>Users postpone important decisions and may only realise that a deadline has passed after money has been deducted.</p>
+<p><strong>Design opportunity</strong></p>
+<p>Create personalised, non-interruptive reminders that connect users to relevant subscription-management actions.</p>
+</article><article><div class="gap-number">04</div><div class="gap-art"><div class="status-visual"><span>AutoPay</span><b>≠</b><span>Subscription</span></div></div><h3>G4 — Fragmented cancellation and unclear subscription status</h3><p>Subscription cancellation and AutoPay management occur across different platforms.</p>
+<p><strong>User impact</strong></p>
+<p>Incomplete cancellations, unexpected charges, additional effort and uncertainty about future payments.</p>
+<p><strong>Design opportunity</strong></p>
+<p>Provide clear cancellation guidance and distinguish merchant subscription status from AutoPay authorisation status.</p>
+</article></div></div></section><section class="chapter blue-section" id="s08"><div class="inner"><header class="section-head"><span class="eyebrow">08 / Problem Statement</span><h2>Managing subscriptions should not depend on memory.</h2></header><p class="lead">Users who activate free trials and recurring subscriptions through UPI AutoPay struggle to keep track of trial expiry dates, upcoming payment amounts and cancellation processes. Fragmented information, missed reminders and unclear cancellation outcomes can lead to unexpected deductions.</p><div class="hmw"><span class="eyebrow">HOW MIGHT WE</span><h3>Help users proactively track, understand and manage subscriptions before unwanted payments occur?</h3><div class="brandstrip">Visibility · Awareness · Control · Confidence</div></div><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><p>Users who activate free trials and recurring subscriptions through UPI AutoPay struggle to keep track of trial expiry dates, upcoming payment amounts and cancellation processes.</p>
+<p>With subscription information scattered across payment apps, confirmation emails, merchant websites and app stores, users rely on memory, calendar reminders and repeated manual checks to manage their subscriptions.</p>
+<p>Missed reminders, unclear payment information and confusion between stopping AutoPay and cancelling a subscription can lead to unexpected deductions, unnecessary expenses and reduced confidence in managing recurring payments.</p>
+<p>Users need a transparent, centralised and actionable experience that helps them understand their financial commitments and make informed decisions before money is deducted.</p>
+<h3>How Might We</h3>
+<p>How might we help users proactively track, understand and manage their subscriptions and free trials, so they can make confident financial decisions before unwanted payments occur?</p>
+<h3>Product objectives</h3>
+<p><strong>Visibility</strong></p>
+<p>Help users understand what they are paying for, how much and when.</p>
+<p><strong>Awareness</strong></p>
+<p>Make important trial expiry dates and payment deadlines easier to remember.</p>
+<p><strong>Control</strong></p>
+<p>Provide clear and convenient ways to manage subscriptions and automatic payments.</p>
+<p><strong>Confidence</strong></p>
+<p>Help users understand the consequences and confirmed outcomes of their actions.</p>
+</div></details></div></section><section class="chapter market" id="s09"><div class="inner"><header class="section-head"><span class="eyebrow">09 / Existing Solutions &amp; Opportunity</span><h2>Learning from what already exists.</h2></header><div class="prose"><p>Before defining the product strategy, I explored how existing payment applications and dedicated subscription trackers approach recurring payment management.</p>
+<p>The objective was to understand existing solutions and identify opportunities to improve the subscription-management experience.</p>
+</div><div class="market-grid"><article><div class="market-mark">G Pay</div><h3>Google Pay</h3><p>Google Pay was my primary reference because it was the application through which I experienced the original problem.</p>
+<p>Its AutoPay experience provides visibility into recurring payment arrangements. However, in my own usage, identifying free-trial expiry dates, understanding merchant information and navigating to the appropriate billing destination required additional effort.</p>
+</article><article><div class="market-mark">RM</div><h3>Rocket Money</h3><p>Rocket Money was identified during my initial secondary research as a subscription-management product that uses financial transaction information to identify recurring expenses.</p>
+<p>Its approach highlights the value of consolidated subscription visibility.</p>
+</article><article><div class="market-mark">B</div><h3>Bobby</h3><p>Bobby represents a manual subscription-tracking approach, allowing users to record and manage their recurring subscriptions.</p>
+</article><article><div class="market-mark">UPI</div><h3>NPCI MyUPI</h3><p>MyUPI is an AI-powered UPI support platform that provides consolidated AutoPay visibility, payment assistance and eligible mandate-management actions.</p>
+<p>It serves as a reference for understanding existing payment capabilities rather than a dedicated free-trial tracker.</p>
+</article><article><h3>Identifying the opportunity</h3><p>Existing products address different aspects of recurring payment management, including payment visibility, transaction detection, manual tracking and payment assistance.</p>
+<p>The opportunity I identified was to bring together four essential capabilities within a familiar UPI payment experience:</p>
+<ul>
+<li>Free-trial expiry awareness.</li>
+<li>Upcoming payment visibility.</li>
+<li>Personalised and actionable reminders.</li>
+<li>Clear subscription cancellation guidance and payment status.</li>
+</ul>
+<p>This direction also aligned with the interview finding that all four participants preferred managing subscriptions within a payment application they already trusted.</p>
+<p>Rather than replacing existing payment infrastructure, Subscription Tracker explores how the experience around it can become more proactive, transparent and user-friendly.</p>
+</article></div></div></section><section class="chapter strategy" id="s10"><div class="inner"><header class="section-head"><span class="eyebrow">10 / Product Strategy &amp; Feature Prioritisation</span><h2>Awareness first. Control next.</h2></header><p class="lead">Prioritise impact, participant needs and estimated effort. Establish reliable tracking before introducing authenticated financial controls.</p><div class="version-banner"><div><small>VERSION 01</small><strong>26</strong><h3>Awareness &amp; tracking</h3><p>Read-only payment authorisation</p></div><div><small>VERSION 02</small><strong>11</strong><h3>AutoPay management</h3><p>Simulated provider-approved actions</p></div></div><div class="priority-rail"><div><small>HIGH / ESSENTIAL</small><h3>Trial dates, payment information, cancellation guidance, accurate status and privacy.</h3></div><div><small>MEDIUM</small><h3>Personalised reminders and seven-day overview.</h3></div><div><small>VERSION 2</small><h3>Pause, resume, revoke and confirmed feedback.</h3></div></div><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><h3>Solving the right problems first</h3>
+<p>The research generated several potential opportunities, but introducing every feature at once would increase complexity.</p>
+<p>I prioritised requirements based on three considerations:</p>
+<ol>
+<li>Expected impact on the identified user problems.</li>
+<li>Relevance to participant needs.</li>
+<li>Estimated implementation effort and technical dependencies.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>User value</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trial expiry date and countdown</td>
+<td>Helps users act before a trial ends</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Merchant and payment information</td>
+<td>Improves financial visibility</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Guided subscription cancellation</td>
+<td>Reduces navigation and cancellation uncertainty</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Separate AutoPay and subscription statuses</td>
+<td>Prevents misunderstandings</td>
+<td>Essential</td>
+</tr>
+<tr>
+<td>Personalised reminders</td>
+<td>Reduces missed deadlines and unnecessary interruptions</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Seven-day upcoming payment summary</td>
+<td>Supports short-term financial planning</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Privacy and read-only tracking</td>
+<td>Establishes trust</td>
+<td>Essential</td>
+</tr>
+<tr>
+<td>Pause, resume and revoke AutoPay</td>
+<td>Provides direct payment control</td>
+<td>V2</td>
+</tr>
+<tr>
+<td>Price-change alerts</td>
+<td>Helps users understand increased costs</td>
+<td>Future</td>
+</tr>
+<tr>
+<td>Family-managed subscriptions</td>
+<td>Improves shared-payment visibility</td>
+<td>Future</td>
+</tr>
+<tr>
+<td>Overlapping subscription detection</td>
+<td>Helps identify unnecessary spending</td>
+<td>Future</td>
+</tr>
+</tbody>
+</table>
+<h3>Why I chose a phased product strategy</h3>
+<p>Initially, I considered combining subscription tracking and direct payment-management actions into a single experience.</p>
+<p>However, I recognised that helping users understand their subscriptions and allowing them to modify financial authorisations involve different levels of complexity.</p>
+<p>I separated the product into two versions.</p>
+<h3>Version 1 — Awareness &amp; Tracking</h3>
+<p>The first version focuses on helping users understand and manage subscription information.</p>
+<p>It includes:</p>
+<ul>
+<li>Upcoming payment overview.</li>
+<li>Free-trial expiry tracking.</li>
+<li>Trial countdown.</li>
+<li>Merchant payment details.</li>
+<li>Personalised reminders.</li>
+<li>Guided merchant cancellation.</li>
+<li>Privacy and permission information.</li>
+</ul>
+<p>Version 1 is read-only with respect to payment authorisation. Users can manage their tracking information without directly changing their automatic payment arrangements.</p>
+<h3>Version 2 — AutoPay Management</h3>
+<p>The second version extends the experience with eligible financial management actions.</p>
+<p>It includes:</p>
+<ul>
+<li>Dedicated AutoPay overview.</li>
+<li>AutoPay details.</li>
+<li>Pause automatic payments.</li>
+<li>Resume automatic payments.</li>
+<li>Revoke AutoPay.</li>
+<li>Secure provider authentication.</li>
+<li>Processing, pending, success and failure states.</li>
+</ul>
+<p>This phased strategy allowed me to prioritise the immediate user problem while exploring a more complete product vision.</p>
+</div></details></div></section><section class="chapter tradeoffs" id="s11"><div class="inner"><header class="section-head"><span class="eyebrow">11 / Technical Considerations &amp; Key Design Decisions</span><h2>Making the right trade-offs.</h2></header><div class="prose"><h3>Balancing user needs with system constraints</h3>
+<p>Because the concept operates within a digital payment ecosystem, I reviewed relevant payment documentation and existing merchant-management processes to understand the boundaries of the experience.</p>
+<p>This research helped me make several important design decisions.</p>
+</div><div class="decisions"><article><figure class="device"><div class="device-frame"><img alt="Original prototype screen 07" height="844" loading="lazy" src="assets/s07.webp" width="390"/></div><figcaption>Screen 07 · Original design</figcaption></figure><h3>Decision 01 — Manual trial-date entry instead of automatic estimation</h3><p>An AutoPay start date or scheduled debit date does not necessarily represent the actual end date of a free trial.</p>
+<p>Automatically calculating a trial expiry date from incomplete information could create misleading expectations.</p>
+<p>I chose to allow users to enter the date manually and clearly label it as user-provided information.</p>
+<p><strong>Trade-off</strong></p>
+<p>Manual entry introduces an additional step but avoids presenting an unreliable estimate as a confirmed date.</p>
+</article><article><figure class="device"><div class="device-frame"><img alt="Original prototype screen 05" height="844" loading="lazy" src="assets/s05.webp" width="390"/></div><figcaption>Screen 05 · Original design</figcaption></figure><h3>Decision 02 — Separate payment and subscription statuses</h3><p>Stopping an AutoPay arrangement does not necessarily terminate the associated merchant subscription.</p>
+<p>I designed independent status sections for both.</p>
+<p><strong>Trade-off</strong></p>
+<p>Displaying two statuses introduces additional information, but it creates a more accurate mental model and reduces cancellation-related misunderstandings.</p>
+</article><article><figure class="device"><div class="device-frame"><img alt="Original prototype screen 12" height="844" loading="lazy" src="assets/s12.webp" width="390"/></div><figcaption>Screen 12 · Original design</figcaption></figure><h3>Decision 03 — Guided cancellation instead of a universal cancel button</h3><p>Subscriptions may be managed through merchant websites, Google Play, Apple or other billing providers.</p>
+<p>I chose to guide users to the appropriate billing destination rather than promise that every subscription could be cancelled directly within the tracker.</p>
+<p><strong>Trade-off</strong></p>
+<p>The user may still need to leave the application, but the experience provides more clarity about where to go and what to do.</p>
+</article><article><figure class="device"><div class="device-frame"><img alt="Original prototype screen 25" height="844" loading="lazy" src="assets/s25.webp" width="390"/></div><figcaption>Screen 25 · Original design</figcaption></figure><h3>Decision 04 — Personalised rather than aggressive reminders</h3><p>Interview participants wanted reminders without interruptions to their everyday payment activities.</p>
+<p>I designed configurable reminders that allow users to prioritise important payments and postpone less urgent decisions.</p>
+<p><strong>Trade-off</strong></p>
+<p>Giving users control over reminder frequency is less intrusive than repeatedly forcing them to acknowledge every payment.</p>
+</article><article><figure class="device"><div class="device-frame"><img alt="Original prototype screen 33" height="844" loading="lazy" src="assets/s33.webp" width="390"/></div><figcaption>Screen 33 · Original design</figcaption></figure><h3>Decision 05 — Confirmed financial feedback</h3><p>For Version 2, payment-management requests move through authentication, processing and result states.</p>
+<p>The interface does not display a successful payment-status change before a confirmed simulated system response.</p>
+<p><strong>Trade-off</strong></p>
+<p>Additional confirmation states make sensitive actions more deliberate while reducing uncertainty about their outcomes.</p>
+</article><article><h3>Implementation context</h3><p>This is a self-initiated product design concept using illustrative payment data and simulated system responses.</p>
+<p>Actual payment functionality would depend on integration with an authorised UPI payment provider.</p>
+</article></div></div></section><section class="chapter architecture" id="s12"><div class="inner"><header class="section-head"><span class="eyebrow">12 / Information Architecture</span><h2>A clear structure for everyday decisions.</h2></header><p class="lead">Home, Payments, Reminders and Settings form the core navigation. Version 2 adds dedicated AutoPay management.</p><div class="sitemap"><div class="map-root">Subscription Tracker</div><div class="map-trunk"></div><div class="map-branches"><div class="map-column"><b>Home</b><ul><li>7-day overview</li><li>Trial countdown</li><li>Payment details</li></ul></div><div class="map-column"><b>Payments</b><ul><li>Recurring payments</li><li>Search &amp; filter</li><li>Merchant details</li><li>Trial tracking</li><li>Billing guidance</li></ul></div><div class="map-column"><b>Reminders</b><ul><li>Upcoming reminders</li><li>Reminder details</li><li>Snooze &amp; dismiss</li></ul></div><div class="map-column"><b>Settings</b><ul><li>Reminder preferences</li><li>Amount thresholds</li><li>Privacy</li></ul></div></div><div class="map-extension"><span>V2 / Extension of Payments</span><div class="map-v2">Dedicated AutoPay management</div><div class="map-actions"><span>Overview &amp; details</span><span>Pause / resume / revoke</span><span>Authentication &amp; results</span></div></div></div><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><p>I organised the experience around four primary areas.</p>
+<h3>Home</h3>
+<ul>
+<li>Upcoming payment summary.</li>
+<li>Free-trial countdown.</li>
+<li>Relevant reminders.</li>
+<li>Access to individual payment details.</li>
+</ul>
+<h3>Payments</h3>
+<ul>
+<li>Recurring payment list.</li>
+<li>Search and filter.</li>
+<li>Merchant details.</li>
+<li>Scheduled payment information.</li>
+<li>Trial tracking.</li>
+<li>Subscription management.</li>
+</ul>
+<h3>Reminders</h3>
+<ul>
+<li>Trial expiry reminders.</li>
+<li>Upcoming payment reminders.</li>
+<li>Reminder details.</li>
+<li>Snooze and dismiss actions.</li>
+</ul>
+<h3>Settings</h3>
+<ul>
+<li>Reminder preferences.</li>
+<li>High-value payment thresholds.</li>
+<li>Privacy and permission information.</li>
+</ul>
+<p>Version 2 adds a dedicated AutoPay management experience containing the relevant financial actions and confirmation states.</p>
+<p>The information architecture separates everyday tracking activities from sensitive payment-management operations.</p>
+</div></details></div></section><section class="chapter flows" id="s13"><div class="inner"><header class="section-head"><span class="eyebrow">13 / User Flows</span><h2>Seven goals. Connected experiences.</h2></header><div class="prose"><p>I mapped the experience around seven core user goals.</p>
+</div><article class="flow"><h3>Flow A — Discover an upcoming trial</h3><div class="journey"><div><span>01</span><strong>Home</strong></div><div><span>02</span><strong>Trial card</strong></div><div><span>03</span><strong>Payment details</strong></div><div><span>04</span><strong>Manage subscription</strong></div><div><span>05</span><strong>Merchant billing destination</strong></div></div><p><strong>Goal:</strong> Help users identify an approaching trial deadline and take appropriate action.</p>
+</article><article class="flow"><h3>Flow B — Track a trial manually</h3><div class="journey"><div><span>01</span><strong>Payments</strong></div><div><span>02</span><strong>Payment details</strong></div><div><span>03</span><strong>Add trial end date</strong></div><div><span>04</span><strong>Save date</strong></div><div><span>05</span><strong>Updated countdown</strong></div></div><p>Alternative paths include editing, removing and reviewing an expired trial date.</p>
+<p><strong>Goal:</strong> Allow users to track trial information when the merchant's actual expiry date is not available.</p>
+</article><article class="flow"><h3>Flow C — Review upcoming payments</h3><div class="journey"><div><span>01</span><strong>Home</strong></div><div><span>02</span><strong>Payments list</strong></div><div><span>03</span><strong>Select merchant</strong></div><div><span>04</span><strong>Review amount, date and payment status</strong></div></div><p><strong>Goal:</strong> Help users understand their recurring financial commitments.</p>
+</article><article class="flow"><h3>Flow D — Manage a subscription</h3><div class="journey"><div><span>01</span><strong>Payment details</strong></div><div><span>02</span><strong>Select billing provider</strong></div><div><span>03</span><strong>Open billing destination</strong></div><div><span>04</span><strong>Report cancellation outcome</strong></div></div><p>If the billing destination cannot be opened, the user receives alternative instructions.</p>
+<p><strong>Goal:</strong> Reduce the effort and uncertainty involved in finding the correct cancellation process.</p>
+</article><article class="flow"><h3>Flow E — Manage reminders</h3><div class="journey"><div><span>01</span><strong>Reminder</strong></div><div><span>02</span><strong>Review details</strong></div><div><span>03</span><strong>Manage subscription, snooze or dismiss</strong></div></div><p><strong>Goal:</strong> Help users respond to relevant financial information without unnecessary interruption.</p>
+</article><article class="flow"><h3>Flow F — Manage preferences</h3><div class="journey"><div><span>01</span><strong>Settings</strong></div><div><span>02</span><strong>Reminder preferences</strong></div><div><span>03</span><strong>Configure timing and amount thresholds</strong></div></div><p>Users can also access privacy information.</p>
+<p><strong>Goal:</strong> Give users control over how the experience communicates important information.</p>
+</article><article class="flow"><h3>Flow G — Manage AutoPay</h3><div class="journey"><div><span>01</span><strong>AutoPay overview</strong></div><div><span>02</span><strong>AutoPay details</strong></div><div><span>03</span><strong>Pause, resume or revoke</strong></div><div><span>04</span><strong>Authentication</strong></div><div><span>05</span><strong>Processing</strong></div><div><span>06</span><strong>Confirmed result</strong></div></div><p>Alternative paths include pending requests, authentication failure and unsuccessful payment-management requests.</p>
+<p><strong>Goal:</strong> Allow users to understand and confidently perform eligible financial actions.</p>
+</article></div></section><section class="chapter wireframes" id="s14"><div class="inner"><header class="section-head"><span class="eyebrow">14 / Wireframes &amp; Design Exploration</span><h2>Structure before styling.</h2></header><p class="lead">The original grayscale wireframes establish merchant identity, amounts, expiry, dates, actions and status before visual styling.</p><div class="wire-grid"><figure><img alt="Original grayscale wireframe 01" loading="lazy" src="assets/wire-01.webp"/><figcaption>01 / Early wireframe</figcaption></figure><figure><img alt="Original grayscale wireframe 03" loading="lazy" src="assets/wire-03.webp"/><figcaption>03 / Early wireframe</figcaption></figure><figure><img alt="Original grayscale wireframe 05" loading="lazy" src="assets/wire-05.webp"/><figcaption>05 / Early wireframe</figcaption></figure><figure><img alt="Original grayscale wireframe 07" loading="lazy" src="assets/wire-07.webp"/><figcaption>07 / Early wireframe</figcaption></figure><figure><img alt="Original grayscale wireframe 12" loading="lazy" src="assets/wire-12.webp"/><figcaption>12 / Early wireframe</figcaption></figure><figure><img alt="Original grayscale wireframe 19" loading="lazy" src="assets/wire-19.webp"/><figcaption>19 / Early wireframe</figcaption></figure></div><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><h3>Establishing the experience before refining the interface</h3>
+<p>I began with grayscale wireframes to focus on information hierarchy, navigation and interaction structure.</p>
+<p>At this stage, my priority was determining what users needed to see immediately and what information could be revealed through additional interactions.</p>
+<p>The key content priorities were:</p>
+<ul>
+<li>Merchant identity.</li>
+<li>Trial expiry date.</li>
+<li>Days remaining.</li>
+<li>Payment amount.</li>
+<li>Scheduled debit date.</li>
+<li>Current status.</li>
+<li>Relevant actions.</li>
+</ul>
+<p>I explored the relationship between the Home screen, payment details, trial tracking, reminders and merchant cancellation.</p>
+<p>The wireframes also helped identify where the experience needed confirmation screens, alternative paths and error-recovery instructions.</p>
+<p>Instead of treating subscription tracking as an isolated dashboard, I designed a connected journey that moves from awareness to decision-making and action.</p>
+</div></details></div></section><section class="chapter solution" id="s15"><div class="inner"><header class="section-head"><span class="eyebrow">15 / The Final Solution</span><h2>One experience. Greater financial clarity.</h2></header><p class="lead">See it before it happens. Act when it matters. Know what has changed.</p><div class="version-intro v1"><span class="eyebrow">PRODUCT VERSION 01</span><h3>Version 1 — Awareness &amp; Tracking</h3><p>26 screens focused on payment visibility, trial tracking, reminders, merchant billing guidance and privacy. Read-only payment authorisation.</p></div><article class="feature-section feature-split feature-1"><span class="eyebrow">DESIGN SOLUTION / 01</span><h3>Solution 01 — Upcoming Payment Overview</h3><div class="feature-summary"><p><strong>Know what is due before it is deducted.</strong></p><p>The Home screen presents an overview of payments scheduled within the next seven days.</p><p>The seven-day overview brings upcoming recurring commitments into one place to support short-term financial planning.</p><p><strong>Problem addressed:</strong> G2 — Limited payment information visibility.</p></div><div class="device-group feature-devices"><figure class="device"><div class="device-frame"><img alt="Original prototype screen 03: Payments list" height="844" loading="lazy" src="assets/s03.webp" width="390"/></div><figcaption>03 / Payments list</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 04: Search and filter" height="844" loading="lazy" src="assets/s04.webp" width="390"/></div><figcaption>04 / Search and filter</figcaption></figure></div><details class="full-notes"><summary>Read the feature rationale</summary><div class="feature-copy prose"><p><strong>Know what is due before it is deducted.</strong></p>
+<p>The Home screen presents an overview of payments scheduled within the next seven days.</p>
+<p>Users can understand the total upcoming amount, identify individual merchant payments and access detailed information when required.</p>
+<p><strong>Why this matters</strong></p>
+<p>The seven-day overview brings upcoming recurring commitments into one place to support short-term financial planning.</p>
+<p>Showing upcoming commitments provides a more proactive perspective than displaying completed transactions alone.</p>
+<p><strong>Problem addressed:</strong> G2 — Limited payment information visibility.</p>
+</div></details></article><article class="feature-section feature-2"><span class="eyebrow">DESIGN SOLUTION / 02</span><h3>Solution 02 — Free-Trial Countdown</h3><div class="feature-summary"><p><strong>Make approaching trial deadlines easier to understand.</strong></p><p>The trial card displays the merchant name, expiry date, remaining days and relevant payment information.</p><p>Participants relied on emails, screenshots, calendars and memory to track free-trial deadlines.</p><p><strong>Problem addressed:</strong> G1 — Lack of trial expiry visibility.</p></div><div class="device-group feature-devices"><figure class="device"><div class="device-frame"><img alt="Original prototype screen 07: Add trial end date" height="844" loading="lazy" src="assets/s07.webp" width="390"/></div><figcaption>07 / Add trial end date</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 08: Trial date saved" height="844" loading="lazy" src="assets/s08.webp" width="390"/></div><figcaption>08 / Trial date saved</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 09: Edit trial date" height="844" loading="lazy" src="assets/s09.webp" width="390"/></div><figcaption>09 / Edit trial date</figcaption></figure></div><details class="full-notes"><summary>Read the feature rationale</summary><div class="feature-copy prose"><p><strong>Make approaching trial deadlines easier to understand.</strong></p>
+<p>The trial card displays the merchant name, expiry date, remaining days and relevant payment information.</p>
+<p>Users can manually add a trial expiry date when it is unavailable. They can also edit or remove previously entered dates.</p>
+<p>The interface clearly identifies dates that were entered by the user.</p>
+<p><strong>Why this matters</strong></p>
+<p>Participants relied on emails, screenshots, calendars and memory to track free-trial deadlines.</p>
+<p>A countdown makes the remaining time easier to interpret and reduces the need to repeatedly search for the same information.</p>
+<p><strong>Problem addressed:</strong> G1 — Lack of trial expiry visibility.</p>
+</div></details></article><article class="feature-section feature-split feature-3"><span class="eyebrow">DESIGN SOLUTION / 03</span><h3>Solution 03 — Transparent Payment Details</h3><div class="feature-summary"><p><strong>Understand the payment and the subscription separately.</strong></p><p>The payment details experience contains two distinct information sections.</p><p>Users may misunderstand whether stopping an automatic payment also cancels the corresponding service.</p></div><div class="device-group feature-devices"><figure class="device"><div class="device-frame"><img alt="Original prototype screen 06: Payment details: no trial date" height="844" loading="lazy" src="assets/s06.webp" width="390"/></div><figcaption>06 / Payment details: no trial date</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 11: Trial date passed" height="844" loading="lazy" src="assets/s11.webp" width="390"/></div><figcaption>11 / Trial date passed</figcaption></figure></div><details class="full-notes"><summary>Read the feature rationale</summary><div class="feature-copy prose"><p><strong>Understand the payment and the subscription separately.</strong></p>
+<p>The payment details experience contains two distinct information sections.</p>
+<p><strong>AutoPay authorisation</strong></p>
+<ul>
+<li>Scheduled payment amount.</li>
+<li>Next debit date.</li>
+<li>Payment frequency.</li>
+<li>AutoPay status.</li>
+</ul>
+<p><strong>Merchant subscription</strong></p>
+<ul>
+<li>Tracked trial expiry.</li>
+<li>Source of trial information.</li>
+<li>Subscription status.</li>
+<li>Merchant-management actions.</li>
+</ul>
+<p><strong>Why this matters</strong></p>
+<p>Users may misunderstand whether stopping an automatic payment also cancels the corresponding service.</p>
+<p>Separating the two statuses provides a clearer understanding of what is happening.</p>
+<p><strong>Problems addressed:</strong> G2 — Payment visibility and G4 — Cancellation uncertainty.</p>
+</div></details></article><article class="feature-section feature-4"><span class="eyebrow">DESIGN SOLUTION / 04</span><h3>Solution 04 — Guided Subscription Cancellation</h3><div class="feature-summary"><p><strong>Find the right place to manage a subscription.</strong></p><p>The subscription-management experience helps users identify the original billing provider and navigate to the appropriate billing destination.</p><p>Participants described difficulties finding cancellation options and uncertainty about whether their subscriptions had actually stopped.</p><p><strong>Problem addressed:</strong> G4 — Fragmented cancellation and unclear subscription status.</p></div><div class="device-group feature-devices"><figure class="device"><div class="device-frame"><img alt="Original prototype screen 12: Manage subscription" height="844" loading="lazy" src="assets/s12.webp" width="390"/></div><figcaption>12 / Manage subscription</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 13: External billing confirmation" height="844" loading="lazy" src="assets/s13.webp" width="390"/></div><figcaption>13 / External billing confirmation</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 14: External merchant billing page" height="844" loading="lazy" src="assets/s14.webp" width="390"/></div><figcaption>14 / External merchant billing page</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 15: Billing link failed" height="844" loading="lazy" src="assets/s15.webp" width="390"/></div><figcaption>15 / Billing link failed</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 16: Confirm cancellation outcome" height="844" loading="lazy" src="assets/s16.webp" width="390"/></div><figcaption>16 / Confirm cancellation outcome</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 17: Marked cancelled by you" height="844" loading="lazy" src="assets/s17.webp" width="390"/></div><figcaption>17 / Marked cancelled by you</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 18: Subscription not cancelled" height="844" loading="lazy" src="assets/s18.webp" width="390"/></div><figcaption>18 / Subscription not cancelled</figcaption></figure></div><details class="full-notes"><summary>Read the feature rationale</summary><div class="feature-copy prose"><p><strong>Find the right place to manage a subscription.</strong></p>
+<p>The subscription-management experience helps users identify the original billing provider and navigate to the appropriate billing destination.</p>
+<p>If a billing link fails, users receive clear alternative steps.</p>
+<p>After returning, users can report whether they successfully cancelled the subscription.</p>
+<p>A user-reported cancellation is clearly distinguished from a merchant-verified cancellation.</p>
+<p><strong>Why this matters</strong></p>
+<p>Participants described difficulties finding cancellation options and uncertainty about whether their subscriptions had actually stopped.</p>
+<p>The experience reduces navigation friction without providing misleading confirmation.</p>
+<p><strong>Problem addressed:</strong> G4 — Fragmented cancellation and unclear subscription status.</p>
+</div></details></article><article class="feature-section feature-5"><span class="eyebrow">DESIGN SOLUTION / 05</span><h3>Solution 05 — Personalised Reminders</h3><div class="feature-summary"><p><strong>Remind users without interrupting them.</strong></p><p>Users can personalise optional reminders based on trial expiry, upcoming debit dates and payment amounts.</p><p>All four participants described overlooking or missing reminders. They also expressed concerns about repetitive notifications.</p><p><strong>Problem addressed:</strong> G3 — Passive and ineffective reminders.</p></div><div class="device-group feature-devices"><figure class="device"><div class="device-frame"><img alt="Original prototype screen 19: Reminders centre" height="844" loading="lazy" src="assets/s19.webp" width="390"/></div><figcaption>19 / Reminders centre</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 20: Pre-debit notification" height="844" loading="lazy" src="assets/s20.webp" width="390"/></div><figcaption>20 / Pre-debit notification</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 21: Reminder detail" height="844" loading="lazy" src="assets/s21.webp" width="390"/></div><figcaption>21 / Reminder detail</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 22: Remind me later" height="844" loading="lazy" src="assets/s22.webp" width="390"/></div><figcaption>22 / Remind me later</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 23: Reminder dismissed" height="844" loading="lazy" src="assets/s23.webp" width="390"/></div><figcaption>23 / Reminder dismissed</figcaption></figure></div><details class="full-notes"><summary>Read the feature rationale</summary><div class="feature-copy prose"><p><strong>Remind users without interrupting them.</strong></p>
+<p>Users can personalise optional reminders based on trial expiry, upcoming debit dates and payment amounts.</p>
+<p>They can choose reminder timing, configure higher-value payment thresholds and decide whether to snooze or dismiss a reminder.</p>
+<p>Snoozing or dismissing a reminder does not modify the underlying payment.</p>
+<p><strong>Why this matters</strong></p>
+<p>All four participants described overlooking or missing reminders. They also expressed concerns about repetitive notifications.</p>
+<p>The experience prioritises relevance and user control rather than increasing notification frequency unnecessarily.</p>
+<p><strong>Problem addressed:</strong> G3 — Passive and ineffective reminders.</p>
+</div></details></article><article class="feature-section feature-6"><span class="eyebrow">DESIGN SOLUTION / 06</span><h3>Solution 06 — Privacy &amp; User Control</h3><div class="feature-summary"><p><strong>Build trust through transparency.</strong></p><p>The privacy experience explains what information the tracker uses and what actions it can perform.</p><p>All four participants preferred managing subscriptions within a payment application they already trusted.</p></div><div class="device-group feature-devices"><figure class="device"><div class="device-frame"><img alt="Original prototype screen 24: Settings" height="844" loading="lazy" src="assets/s24.webp" width="390"/></div><figcaption>24 / Settings</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 25: Reminder preferences" height="844" loading="lazy" src="assets/s25.webp" width="390"/></div><figcaption>25 / Reminder preferences</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 26: Privacy and permissions" height="844" loading="lazy" src="assets/s26.webp" width="390"/></div><figcaption>26 / Privacy and permissions</figcaption></figure></div><details class="full-notes"><summary>Read the feature rationale</summary><div class="feature-copy prose"><p><strong>Build trust through transparency.</strong></p>
+<p>The privacy experience explains what information the tracker uses and what actions it can perform.</p>
+<p>Version 1 does not directly modify automatic payment arrangements or request banking credentials for tracking.</p>
+<p>Users remain in control of their manually entered trial information and reminder preferences.</p>
+<p><strong>Why this matters</strong></p>
+<p>All four participants preferred managing subscriptions within a payment application they already trusted.</p>
+<p>Transparency about financial information and product boundaries supports that trust.</p>
+<hr/>
+<h3>Version 2 — AutoPay Management</h3>
+</div></details></article><div class="version-intro v7"><span class="eyebrow">PRODUCT VERSION 02</span><h3>Version 2 — AutoPay Management</h3><p>11 additional screens exploring pause, resume and revoke actions with simulated authentication and confirmed outcomes.</p></div><article class="feature-section feature-7"><span class="eyebrow">DESIGN SOLUTION / 07</span><h3>Solution 07 — Direct Payment Control</h3><div class="feature-summary"><p><strong>Manage automatic payments with greater confidence.</strong></p><p>Version 2 introduces dedicated AutoPay management functionality.</p><p>Financial actions require more than convenience.</p><p><strong>Problem addressed:</strong> G4 — Fragmented cancellation and unclear payment status.</p></div><div class="device-group feature-devices"><figure class="device"><div class="device-frame"><img alt="Original prototype screen 27: AutoPay overview" height="844" loading="lazy" src="assets/s27.webp" width="390"/></div><figcaption>27 / AutoPay overview</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 29: Pause AutoPay" height="844" loading="lazy" src="assets/s29.webp" width="390"/></div><figcaption>29 / Pause AutoPay</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 30: Resume AutoPay" height="844" loading="lazy" src="assets/s30.webp" width="390"/></div><figcaption>30 / Resume AutoPay</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 31: Revoke AutoPay" height="844" loading="lazy" src="assets/s31.webp" width="390"/></div><figcaption>31 / Revoke AutoPay</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 32: UPI authentication" height="844" loading="lazy" src="assets/s32.webp" width="390"/></div><figcaption>32 / UPI authentication</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 33: Processing request" height="844" loading="lazy" src="assets/s33.webp" width="390"/></div><figcaption>33 / Processing request</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 34: AutoPay paused" height="844" loading="lazy" src="assets/s34.webp" width="390"/></div><figcaption>34 / AutoPay paused</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 35: AutoPay revoked" height="844" loading="lazy" src="assets/s35.webp" width="390"/></div><figcaption>35 / AutoPay revoked</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 36: Request failed" height="844" loading="lazy" src="assets/s36.webp" width="390"/></div><figcaption>36 / Request failed</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 37: AutoPay resumed" height="844" loading="lazy" src="assets/s37.webp" width="390"/></div><figcaption>37 / AutoPay resumed</figcaption></figure></div><details class="full-notes"><summary>Read the feature rationale</summary><div class="feature-copy prose"><p><strong>Manage automatic payments with greater confidence.</strong></p>
+<p>Version 2 introduces dedicated AutoPay management functionality.</p>
+<p>Users can review eligible arrangements and explore pause, resume and revoke actions through simulated provider authentication.</p>
+<p>Each action explains its consequences before the user proceeds.</p>
+<h3>Pause AutoPay</h3>
+<p>Users can temporarily stop an eligible automatic payment arrangement.</p>
+<p>The experience communicates the selected pause period and next expected payment information when available.</p>
+<h3>Resume AutoPay</h3>
+<p>Users can restore an eligible paused arrangement after reviewing the expected payment behaviour.</p>
+<h3>Revoke AutoPay</h3>
+<p>Users can permanently stop the selected payment authorisation.</p>
+<p>The interface explicitly explains that this does not necessarily cancel the associated merchant subscription.</p>
+<h3>Authentication &amp; Confirmation</h3>
+<p>Every sensitive financial action includes:</p>
+<ul>
+<li>Review of the intended action.</li>
+<li>Explanation of its consequences.</li>
+<li>Simulated provider authentication.</li>
+<li>Processing or pending feedback.</li>
+<li>Confirmed success or failure state.</li>
+</ul>
+<p>The last confirmed AutoPay status remains unchanged until a successful simulated provider response is received.</p>
+<p><strong>Why this matters</strong></p>
+<p>Financial actions require more than convenience.</p>
+<p>Users need to understand what will change, what will remain unchanged and whether their request has actually succeeded.</p>
+<p><strong>Problem addressed:</strong> G4 — Fragmented cancellation and unclear payment status.</p>
+</div></details></article><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><h3>One experience. Greater financial clarity.</h3>
+<p>Subscription Tracker brings together the four research-backed product opportunities: visibility, awareness, control and confidence.</p>
+<p>The experience is built around three principles:</p>
+<p><strong>See it before it happens.</strong></p>
+<p>Make important payment information visible before money is deducted.</p>
+<p><strong>Act when it matters.</strong></p>
+<p>Connect subscription information and reminders to relevant actions.</p>
+<p><strong>Know what has changed.</strong></p>
+<p>Communicate payment and subscription outcomes clearly.</p>
+</div></details></div></section><section class="chapter states" id="s16"><div class="inner"><header class="section-head"><span class="eyebrow">16 / Designing Beyond the Happy Path</span><h2>What happens when things go wrong?</h2></header><p class="lead">Missing dates, failed billing links and pending payment requests require clear recovery paths. The last confirmed AutoPay status remains unchanged until a new result is confirmed.</p><div class="device-group"><figure class="device"><div class="device-frame"><img alt="Original prototype screen 02: Home: no trial tracked" height="844" loading="lazy" src="assets/s02.webp" width="390"/></div><figcaption>02 / Home: no trial tracked</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 10: Remove trial date" height="844" loading="lazy" src="assets/s10.webp" width="390"/></div><figcaption>10 / Remove trial date</figcaption></figure></div><p class="note">Additional alternative states are shown in the feature galleries above and in the original prototype.</p><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><h3>A reliable experience must account for uncertainty.</h3>
+<p>I considered alternative situations alongside the primary user journeys.</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Design response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trial expiry date is unavailable</td>
+<td>Allow manual entry without displaying an estimated date</td>
+</tr>
+<tr>
+<td>Trial date has passed</td>
+<td>Show the expired state and relevant next actions</td>
+</tr>
+<tr>
+<td>User removes a trial date</td>
+<td>Explain that removing tracking information does not cancel the subscription</td>
+</tr>
+<tr>
+<td>Merchant billing link fails</td>
+<td>Provide alternative navigation instructions</td>
+</tr>
+<tr>
+<td>User cannot cancel a subscription</td>
+<td>Offer contextual recovery guidance</td>
+</tr>
+<tr>
+<td>Cancellation is reported by the user</td>
+<td>Label the status as user-reported rather than independently verified</td>
+</tr>
+<tr>
+<td>User snoozes a reminder</td>
+<td>Preserve the payment and warn if the reminder may occur too late</td>
+</tr>
+<tr>
+<td>AutoPay is paused</td>
+<td>Communicate the pause period and available future payment information</td>
+</tr>
+<tr>
+<td>Authentication is unsuccessful</td>
+<td>Keep the existing payment status unchanged</td>
+</tr>
+<tr>
+<td>Payment request is pending</td>
+<td>Communicate uncertainty rather than display premature success</td>
+</tr>
+<tr>
+<td>AutoPay request fails</td>
+<td>Provide recovery options and retain the last confirmed status</td>
+</tr>
+</tbody>
+</table>
+<p>Designing these scenarios helped make the experience more complete and consistent.</p>
+<p>The objective was to ensure that users could understand what had happened, even when a task did not go as expected.</p>
+</div></details></div></section><section class="chapter system" id="s17"><div class="inner"><header class="section-head"><span class="eyebrow">17 / Visual Design &amp; Design System</span><h2>Clarity over decoration.</h2></header><p class="lead">Inter typography, a 4-point spacing scale, reusable components and clear status semantics support a consistent mobile experience.</p><div class="system-palette"><div style="--swatch:#3659D9"><i></i><b>#3659D9</b><small>Primary</small></div><div style="--swatch:#2846B8"><i></i><b>#2846B8</b><small>Pressed</small></div><div style="--swatch:#EEF2FF"><i></i><b>#EEF2FF</b><small>Primary surface</small></div><div style="--swatch:#F7F8FA"><i></i><b>#F7F8FA</b><small>Background</small></div><div style="--swatch:#161B26"><i></i><b>#161B26</b><small>Text</small></div><div style="--swatch:#667085"><i></i><b>#667085</b><small>Secondary text</small></div></div><div class="type-spec"><b>Aa</b><div><h3>Inter</h3><p>36 / Amount · 24 / Page title · 18 / Section heading · 14–16 / Body</p><strong>₹1,267</strong></div></div><div class="research-meta"><b>4 pt spacing</b><b>390 × 844 frame</b><b>48 × 48 target</b></div><figure class="system-board"><img alt="Original Subscription Tracker design system and component library" loading="lazy" src="assets/design-system.png"/><figcaption>Original design system · click to enlarge</figcaption></figure><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><h3>Clarity over decoration.</h3>
+<p>The visual direction follows a minimal, structured and mobile-first approach.</p>
+<p>I used Inter typography, consistent spacing, reusable components and clear information grouping to prioritise readability.</p>
+<p>The interface focuses attention on important financial information while progressively revealing additional details.</p>
+<h3>Typography</h3>
+<p>A consistent type hierarchy distinguishes payment amounts, merchant names, section headings, supporting information and status messages.</p>
+<h3>Components</h3>
+<p>Reusable interface patterns include:</p>
+<ul>
+<li>Payment cards.</li>
+<li>Merchant list items.</li>
+<li>Trial countdown cards.</li>
+<li>Status indicators.</li>
+<li>Primary and secondary buttons.</li>
+<li>Reminder controls.</li>
+<li>Confirmation messages.</li>
+<li>Error and recovery states.</li>
+</ul>
+<h3>Information hierarchy</h3>
+<p>The most important information appears first, including upcoming amounts, relevant dates and current statuses.</p>
+<p>Supporting explanations are positioned closer to the actions they relate to.</p>
+<h3>Interaction feedback</h3>
+<p>Every meaningful action provides appropriate feedback.</p>
+<p>Confirmation and error messages communicate what happened, what has changed and what the user can do next.</p>
+<p>The visual system supports the broader product goal of making subscription management more understandable and predictable.</p>
+</div></details></div></section><section class="chapter prototype" id="s18"><div class="inner"><header class="section-head"><span class="eyebrow">18 / The Complete Design Experience</span><h2>The complete design experience.</h2></header><p class="lead">37 designed screens across two versions: 26 for awareness and tracking, and 11 for AutoPay management. Payment data and outcomes are illustrative.</p><div class="screen-gallery"><figure class="device"><div class="device-frame"><img alt="Original prototype screen 01" height="844" loading="lazy" src="assets/s01.webp" width="390"/></div><figcaption>Screen 01 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 02" height="844" loading="lazy" src="assets/s02.webp" width="390"/></div><figcaption>Screen 02 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 03" height="844" loading="lazy" src="assets/s03.webp" width="390"/></div><figcaption>Screen 03 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 04" height="844" loading="lazy" src="assets/s04.webp" width="390"/></div><figcaption>Screen 04 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 05" height="844" loading="lazy" src="assets/s05.webp" width="390"/></div><figcaption>Screen 05 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 06" height="844" loading="lazy" src="assets/s06.webp" width="390"/></div><figcaption>Screen 06 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 07" height="844" loading="lazy" src="assets/s07.webp" width="390"/></div><figcaption>Screen 07 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 08" height="844" loading="lazy" src="assets/s08.webp" width="390"/></div><figcaption>Screen 08 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 09" height="844" loading="lazy" src="assets/s09.webp" width="390"/></div><figcaption>Screen 09 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 10" height="844" loading="lazy" src="assets/s10.webp" width="390"/></div><figcaption>Screen 10 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 11" height="844" loading="lazy" src="assets/s11.webp" width="390"/></div><figcaption>Screen 11 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 12" height="844" loading="lazy" src="assets/s12.webp" width="390"/></div><figcaption>Screen 12 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 13" height="844" loading="lazy" src="assets/s13.webp" width="390"/></div><figcaption>Screen 13 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 14" height="844" loading="lazy" src="assets/s14.webp" width="390"/></div><figcaption>Screen 14 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 15" height="844" loading="lazy" src="assets/s15.webp" width="390"/></div><figcaption>Screen 15 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 16" height="844" loading="lazy" src="assets/s16.webp" width="390"/></div><figcaption>Screen 16 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 17" height="844" loading="lazy" src="assets/s17.webp" width="390"/></div><figcaption>Screen 17 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 18" height="844" loading="lazy" src="assets/s18.webp" width="390"/></div><figcaption>Screen 18 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 19" height="844" loading="lazy" src="assets/s19.webp" width="390"/></div><figcaption>Screen 19 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 20" height="844" loading="lazy" src="assets/s20.webp" width="390"/></div><figcaption>Screen 20 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 21" height="844" loading="lazy" src="assets/s21.webp" width="390"/></div><figcaption>Screen 21 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 22" height="844" loading="lazy" src="assets/s22.webp" width="390"/></div><figcaption>Screen 22 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 23" height="844" loading="lazy" src="assets/s23.webp" width="390"/></div><figcaption>Screen 23 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 24" height="844" loading="lazy" src="assets/s24.webp" width="390"/></div><figcaption>Screen 24 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 25" height="844" loading="lazy" src="assets/s25.webp" width="390"/></div><figcaption>Screen 25 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 26" height="844" loading="lazy" src="assets/s26.webp" width="390"/></div><figcaption>Screen 26 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 27" height="844" loading="lazy" src="assets/s27.webp" width="390"/></div><figcaption>Screen 27 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 28" height="844" loading="lazy" src="assets/s28.webp" width="390"/></div><figcaption>Screen 28 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 29" height="844" loading="lazy" src="assets/s29.webp" width="390"/></div><figcaption>Screen 29 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 30" height="844" loading="lazy" src="assets/s30.webp" width="390"/></div><figcaption>Screen 30 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 31" height="844" loading="lazy" src="assets/s31.webp" width="390"/></div><figcaption>Screen 31 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 32" height="844" loading="lazy" src="assets/s32.webp" width="390"/></div><figcaption>Screen 32 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 33" height="844" loading="lazy" src="assets/s33.webp" width="390"/></div><figcaption>Screen 33 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 34" height="844" loading="lazy" src="assets/s34.webp" width="390"/></div><figcaption>Screen 34 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 35" height="844" loading="lazy" src="assets/s35.webp" width="390"/></div><figcaption>Screen 35 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 36" height="844" loading="lazy" src="assets/s36.webp" width="390"/></div><figcaption>Screen 36 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 37" height="844" loading="lazy" src="assets/s37.webp" width="390"/></div><figcaption>Screen 37 · Original design</figcaption></figure></div></div></section><section class="chapter evaluation" id="s19"><div class="inner"><header class="section-head"><span class="eyebrow">19 / Usability Testing &amp; Design Refinement</span><h2>Refining the details that matter.</h2></header><p class="lead">I conducted usability testing with real users and refined the UI based on the evidence. Expert and prototype logic reviews also informed the final experience.</p><div class="review-grid"><article><span>01</span><h3>Optional reminders</h3><p>Respect global preferences.</p></article><article><span>02</span><h3>Individual trials</h3><p>Respect per-trial settings.</p></article><article><span>03</span><h3>Snooze timing</h3><p>Warn when deadlines may be missed.</p></article><article><span>04</span><h3>Payment overview</h3><p>Use a shared seven-day period.</p></article><article><span>05</span><h3>Paused payments</h3><p>Show pause end and expected debit.</p></article><article><span>06</span><h3>Cancellation recovery</h3><p>Provide contextual fallback steps.</p></article><article><span>07</span><h3>Version separation</h3><p>Clarify scope and authenticated actions.</p></article></div><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><h3>Testing the experience and refining the design</h3>
+<p>After developing the interactive prototype, I conducted usability testing with real users and used the evidence to update the UI. I also conducted an expert review of the core subscription-management tasks.</p>
+<p>The evaluation examined information clarity, navigation, reminder behaviour, payment-state communication and recovery experiences. The following documented refinements describe changes identified through the expert and prototype logic reviews; individual changes are not attributed to specific test participants without supporting session records.</p>
+<h3>Refinement 01 — Reminder eligibility</h3>
+<p><strong>Identified issue</strong></p>
+<p>High-value optional reminders could remain visible even when optional payment reminders were disabled.</p>
+<p><strong>Design refinement</strong></p>
+<p>Define consistent reminder eligibility that respects the user's global reminder preferences.</p>
+<h3>Refinement 02 — Individual trial reminders</h3>
+<p><strong>Identified issue</strong></p>
+<p>Individual trial reminder preferences were not consistently reflected across the experience.</p>
+<p><strong>Design refinement</strong></p>
+<p>Ensure that each tracked trial respects both its individual reminder preference and the global reminder setting.</p>
+<h3>Refinement 03 — Reminder timing</h3>
+<p><strong>Identified issue</strong></p>
+<p>Configured reminder timing and snooze options could create inconsistent behaviour, including reminders scheduled after a relevant deadline.</p>
+<p><strong>Design refinement</strong></p>
+<p>Apply the selected timing preferences and warn users when a reminder may arrive after the trial expiry or scheduled payment deadline.</p>
+<h3>Refinement 04 — Upcoming payment consistency</h3>
+<p><strong>Identified issue</strong></p>
+<p>The seven-day payment total and its associated payment list could use different date boundaries.</p>
+<p><strong>Design refinement</strong></p>
+<p>Align the payment summary, count and associated list within the same seven-day period.</p>
+<h3>Refinement 05 — Paused payment information</h3>
+<p><strong>Identified issue</strong></p>
+<p>Hiding future payment information during a pause could leave users uncertain about when deductions would resume.</p>
+<p><strong>Design refinement</strong></p>
+<p>Communicate the pause end date and next expected payment when reliable schedule information is available.</p>
+<h3>Refinement 06 — Cancellation recovery</h3>
+<p><strong>Identified issue</strong></p>
+<p>Users who could not complete cancellation needed a more useful recovery path.</p>
+<p><strong>Design refinement</strong></p>
+<p>Provide contextual fallback instructions rather than returning users to an unclear cancellation status.</p>
+<h3>Refinement 07 — Product version separation</h3>
+<p><strong>Identified issue</strong></p>
+<p>The classification of core, supporting and extended features did not consistently reflect the intended product scope.</p>
+<p><strong>Design refinement</strong></p>
+<p>Clarify the separation between Version 1 tracking functionality and Version 2 authenticated payment-management actions.</p>
+<h3>Evaluation status</h3>
+<p>Real-user usability testing and subsequent UI refinement are complete. Expert and prototype logic reviews were also used to refine the experience.</p>
+<p>The final screens reflect evidence-informed UI refinements.</p>
+<p>Quantitative usability results, including completion rates and task times, are not reported here.</p>
+</div></details></div></section><section class="chapter metrics" id="s20"><div class="inner"><header class="section-head"><span class="eyebrow">20 / Measuring Success</span><h2>What would success look like?</h2></header><p class="lead">The proposed benchmarks for a trial ending tomorrow cover task completion, time and unintended actions. They are separate from completed qualitative usability testing and do not represent measured financial savings.</p><div class="metric-grid"><div><b>4/5</b><span>Cancellation task success</span></div><div><b>&lt;60s</b><span>Time to cancel</span></div><div><b>0</b><span>Unintended simulated charges</span></div><div><b>0</b><span>Wrongful cancellations</span></div></div><p class="note">Proposed targets, not measured results.</p><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><h3>Defining what a successful experience should achieve</h3>
+<p>I defined proposed success metrics that directly connect to the original problem of unwanted subscription charges and complicated cancellation processes.</p>
+<h3>Metric 01 — Cancelled before the first charge</h3>
+<p><strong>Objective</strong></p>
+<p>Help users complete the intended cancellation journey before an unwanted simulated payment occurs.</p>
+<p><strong>Measurement</strong></p>
+<p>Give participants a scenario involving a free trial ending tomorrow and observe whether they can reach the appropriate cancellation outcome.</p>
+<p><strong>Proposed target</strong></p>
+<p>At least 4 out of 5 participants successfully complete the simulated cancellation journey.</p>
+<h3>Metric 02 — Time to cancel</h3>
+<p><strong>Objective</strong></p>
+<p>Reduce the effort required to navigate to the appropriate cancellation outcome.</p>
+<p><strong>Measurement</strong></p>
+<p>Measure the time between opening the reminder and reaching the predefined cancellation task endpoint.</p>
+<p><strong>Proposed target</strong></p>
+<p>Under 60 seconds.</p>
+<h3>Metric 03 — Accidental charges</h3>
+<p><strong>Objective</strong></p>
+<p>Reduce unwanted payments caused by overlooked deadlines or misunderstood subscription statuses.</p>
+<p><strong>Measurement</strong></p>
+<p>Identify unintended simulated charges or failures to prevent them where the prototype scenario supports observation.</p>
+<p><strong>Proposed target</strong></p>
+<p>Zero unintended simulated charges.</p>
+<h3>Guardrail metric — Wrongful cancellations</h3>
+<p>The design should not encourage users to cancel subscriptions or stop payments they intended to keep.</p>
+<p><strong>Proposed target</strong></p>
+<p>Zero unintended cancellation actions.</p>
+<p>These are proposed usability-testing targets, not measured results. Actual prevented charges, financial savings and business impact would need to be evaluated through a real implemented product.</p>
+</div></details></div></section><section class="chapter outcome" id="s21"><div class="inner"><header class="section-head"><span class="eyebrow">21 / Outcome</span><h2>From a forgotten reminder to a complete concept.</h2></header><p class="lead">The completed concept connects four problem gaps to seven user flows and 37 screens across two product versions, refined through usability testing and design review.</p><div class="outcome-numbers"><div><b>4</b><span>interviews</span></div><div><b>4</b><span>problem gaps</span></div><div><b>7</b><span>user flows</span></div><div><b>2</b><span>product versions</span></div><div><b>37</b><span>screens</span></div></div><div class="outcome-visual"><figure class="device"><div class="device-frame"><img alt="Original prototype screen 01" height="844" loading="lazy" src="assets/s01.webp" width="390"/></div><figcaption>Screen 01 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 25" height="844" loading="lazy" src="assets/s25.webp" width="390"/></div><figcaption>Screen 25 · Original design</figcaption></figure><figure class="device"><div class="device-frame"><img alt="Original prototype screen 35" height="844" loading="lazy" src="assets/s35.webp" width="390"/></div><figcaption>Screen 35 · Original design</figcaption></figure></div><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><h3>From an everyday frustration to a complete product design concept.</h3>
+<p>What began as my personal difficulty with managing free trials evolved into a structured subscription-management experience informed by user interviews, existing payment experiences, usability testing and product design decisions.</p>
+<p>The project resulted in:</p>
+<p><strong>4 user interviews</strong></p>
+<p>Understanding subscription habits, cancellation difficulties, reminder behaviour and financial trust.</p>
+<p><strong>4 core problem gaps</strong></p>
+<p>Establishing a focused foundation for the product strategy.</p>
+<p><strong>7 core user flows</strong></p>
+<p>Connecting subscription discovery, tracking, reminders, cancellation guidance and AutoPay management.</p>
+<p><strong>2 product versions</strong></p>
+<p>Separating immediate awareness features from more advanced financial controls.</p>
+<p><strong>37 prototype screens</strong></p>
+<p>Creating an end-to-end interactive experience with primary journeys, supporting screens and alternative states.</p>
+<p>The final concept explores how existing payment applications could move beyond recording completed transactions and help users better understand upcoming financial commitments.</p>
+<p>Rather than introducing another payment mechanism, the design focuses on making subscription information more visible, actionable and understandable.</p>
+</div></details></div></section><section class="chapter learnings" id="s22"><div class="inner"><header class="section-head"><span class="eyebrow">22 / Key Learnings</span><h2>Knowing what not to automate.</h2></header><p class="lead">Accurate information can be more valuable than automation. Clear status communication and deliberate scope choices build a more understandable experience.</p><div class="learning-list"><div><b>01</b><h3>The problem was bigger than reminders.</h3></div><div><b>02</b><h3>Visibility can be as valuable as automation.</h3></div><div><b>03</b><h3>Status communication builds confidence.</h3></div><div><b>04</b><h3>Product strategy requires deliberate choices.</h3></div><div><b>05</b><h3>Design alternative states.</h3></div></div><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><h3>The problem was bigger than forgotten reminders.</h3>
+<p>Initially, I believed that showing trial expiry dates and improving reminders would address most of the problem.</p>
+<p>Through the interviews, I realised that subscription management also involves understanding payment information, finding appropriate cancellation options and trusting the outcome of financial actions.</p>
+<p>This changed how I approached the solution.</p>
+<h3>Visibility can be as valuable as automation.</h3>
+<p>Automatically managing every subscription might appear convenient, but inaccurate dates or misunderstood payment actions could introduce additional problems.</p>
+<p>Providing reliable information and giving users control became more important than maximising automation.</p>
+<h3>Clear status communication builds confidence.</h3>
+<p>One of my most important design decisions was separating merchant subscription status from AutoPay authorisation status.</p>
+<p>Users need to understand exactly what an action changes and what remains unaffected.</p>
+<h3>Product strategy is about making deliberate choices.</h3>
+<p>Separating the experience into Version 1 and Version 2 helped me balance immediate user value with technical dependencies.</p>
+<p>It allowed me to explore the larger product vision without introducing every capability into the initial scope.</p>
+<h3>Designing alternative states matters.</h3>
+<p>Financial experiences must account for missing information, failed requests and uncertain outcomes.</p>
+<p>Considering these situations helped me design beyond the ideal user journey.</p><h3>Validate before finalising the UI.</h3><p>Real-user usability testing provided evidence for refining the interface. Combining that evidence with expert review helped me move beyond the initial design and reconsider the details of the experience.</p>
+</div></details></div></section><section class="chapter future" id="s23"><div class="inner"><header class="section-head"><span class="eyebrow">23 / Future Opportunities</span><h2>A foundation for what comes next.</h2></header><p class="lead">Future opportunities remain outside the current core scope and would be prioritised through further research.</p><div class="future-grid"><article><span>01</span><h3>Price-change alerts</h3></article><article><span>02</span><h3>Monthly expense forecasting</h3></article><article><span>03</span><h3>Family subscriptions</h3></article><article><span>04</span><h3>Overlapping services</h3></article><article><span>05</span><h3>Merchant-integrated trial dates</h3></article><article><span>06</span><h3>Verified cancellation status</h3></article></div><details class="full-notes"><summary>Read the full design notes</summary><div class="prose"><p>Based on the research and product scope, several opportunities remain for future exploration.</p>
+<ul>
+<li>Subscription price-change notifications.</li>
+<li>Monthly recurring payment forecasting.</li>
+<li>Family-managed subscription visibility.</li>
+<li>Detection of overlapping subscription services.</li>
+<li>Merchant-integrated trial expiry information.</li>
+<li>Verified merchant subscription cancellation status.</li>
+</ul>
+<p>These features were intentionally kept outside the current core scope to maintain focus on the four established problem gaps.</p>
+<p>Further research and usability testing would help determine which opportunities provide the greatest value.</p>
+<hr/>
+<h2>Final Reflection</h2>
+<p>Subscription Tracker started with a simple personal frustration: I found it easier to activate a subscription than to understand and manage it afterwards.</p>
+<p>Through this project, I transformed that experience into a structured product opportunity, explored how other users encountered similar difficulties and designed a solution that connects payment information, reminders and meaningful actions.</p>
+<p>The project reinforced my belief that effective product design is not always about introducing more features or automation.</p>
+<p>Sometimes, the greatest opportunity is making an existing experience clearer, more predictable and easier to control.</p>
+<p><strong>Helping users stay in control of their subscriptions, before their subscriptions take control of their spending.</strong></p>
+</div></details></div></section></main><section class="closing"><span class="eyebrow" style="color:#a9bfff">SUBSCRIPTION TRACKER / 2026</span><h2>More clarity.<br/>More control.</h2><p>Self-initiated product design concept · 37 screens</p></section><footer class="footer">Independent design concept. No real payments are executed. Merchant names are used for illustrative scenarios.</footer><div aria-label="Expanded design image" aria-modal="true" class="lightbox" role="dialog"><button aria-label="Close image">Close ×</button><img alt=""/></div><script>const progress=document.querySelector('.progress');const update=()=>{let max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'};addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();document.querySelectorAll('.contents a').forEach(a=>a.onclick=()=>document.querySelector('.topbar details').open=false);const lb=document.querySelector('.lightbox');let prior;document.querySelectorAll('figure img').forEach(img=>{img.tabIndex=0;img.addEventListener('click',()=>openImage(img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openImage(img)}})});function openImage(img){prior=img;lb.querySelector('img').src=img.src;lb.querySelector('img').alt=img.alt;lb.classList.add('open');lb.querySelector('button').focus()}function closeImage(){lb.classList.remove('open');prior?.focus()}lb.querySelector('button').onclick=closeImage;lb.onclick=e=>{if(e.target===lb)closeImage()};addEventListener('keydown',e=>{if(e.key==='Escape')closeImage()});</script></body></html>

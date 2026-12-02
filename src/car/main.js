@@ -22,7 +22,7 @@ const BASE = import.meta.env.BASE_URL
 const PROJECT_IMAGES = [
   [`${BASE}work/wed-1.jpg`, `${BASE}work/wed-2.jpg`, `${BASE}work/wed-3.jpg`],
   [`${BASE}work/pulse-1.jpg`, `${BASE}work/pulse-2.jpg`, `${BASE}work/pulse-3.jpg`],
-  [`${BASE}work/snapchat-1.jpg`, `${BASE}work/snapchat-2.jpg`, `${BASE}work/snapchat-3.jpg`],
+  [`${BASE}work/sub-1.jpg`, `${BASE}work/sub-2.jpg`, `${BASE}work/sub-3.jpg`],
 ]
 
 // split headings into words for the rise-in reveal (keeps <em>)
